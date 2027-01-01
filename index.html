@@ -119,7 +119,7 @@ gtag("js",new Date());gtag("config",GA_MEASUREMENT_ID);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Manrope:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -1081,6 +1081,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 /* certificates */
 .cert-open{display:block;width:100%;padding:0;border:none;background:#fff;cursor:pointer;position:relative}
 .cert-open img{width:100%;aspect-ratio:4/2.95;object-fit:cover;object-position:top center}
+.cert-open::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(212,175,55,.6),inset 0 0 0 7px rgba(0,0,0,.14)}
 .verified-badge{position:absolute;top:12px;left:12px;z-index:2;background:linear-gradient(92deg,#f6e27a,#d4af37);color:#1a1205;
  font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .cert-view{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-weight:800;font-size:.9rem;color:var(--cyan)}
@@ -1097,22 +1098,76 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
 .demo-card{background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:18px}
 .demo-card.hide{display:none}
-.mini-cert{display:block;aspect-ratio:1.414/1;border-radius:14px;container-type:inline-size;position:relative;overflow:hidden;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 48px rgba(0,0,0,.42);transform-style:preserve-3d}
-.mc-frame{position:absolute;inset:4.5%;border:2px solid var(--acc);outline:1px solid var(--acc);outline-offset:4px;border-radius:6px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4% 6%;gap:2.2%}
-.mc-label{font-size:3.1cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);line-height:1.35}
-.mc-name{font-family:'Sora';font-size:7.4cqw;font-weight:800;letter-spacing:.05em;line-height:1.1}
-.mc-title{font-family:'Sora';font-size:5.6cqw;font-weight:700;line-height:1.2;color:var(--acc)}
-.mc-cat{font-size:3.2cqw;font-weight:700;opacity:.82;line-height:1.4}
-.mc-foot{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:2%;font-size:3cqw;font-weight:800;letter-spacing:.05em}
-.mc-seal{width:11cqw;height:11cqw;border-radius:50%;display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:4cqw;
- background:radial-gradient(circle at 32% 28%,#f6e27a,#d4af37 55%,#8a6410);color:#1a1205;border:2px dashed rgba(26,18,5,.55);
- box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.v-gold{--acc:#a87b12;background:linear-gradient(150deg,#fdf8ec,#f6ead0 60%,#ecd9ac);color:#2a1f08}
-.v-navy{--acc:#e8c476;background:linear-gradient(150deg,#13234f,#0b1530 60%,#081026);color:#f4f1e8}
-.v-black{--acc:#e8c476;background:linear-gradient(150deg,#232329,#0a0a0c 60%,#050506);color:#f4f1e8}
-.v-white{--acc:#8a6410;background:linear-gradient(150deg,#ffffff,#eef1f6 60%,#dde4ef);color:#141824}
+/* premium certificate design — modeled on Alamin Sikder's real certificates:
+   dark outer frame with gold band, cream paper panel, ornate double border with
+   corner flourishes, guilloche watermark, rosette seal with ribbons,
+   italic serif name, small-caps title, record band along the bottom. */
+/* premium certificate design — modeled on Alamin Sikder's real certificates:
+   dark outer frame with gold band, cream paper panel, ornate double border with
+   corner flourishes, guilloche watermark, rosette seal with ribbons,
+   italic serif name, small-caps title, record band along the bottom. */
+.mini-cert,.big-cert{display:block;aspect-ratio:1.414/1;border-radius:14px;container-type:inline-size;position:relative;overflow:hidden;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 48px rgba(0,0,0,.45);transform-style:preserve-3d;color:var(--ink);
+ background:radial-gradient(130% 100% at 85% -10%,rgba(246,226,122,.28),transparent 55%),linear-gradient(155deg,var(--outer2),var(--outer) 55%,var(--outer3))}
+.mini-cert::before,.big-cert::before{content:"";position:absolute;inset:1.7%;border:1px solid rgba(232,196,118,.85);border-radius:9px;pointer-events:none;z-index:3}
+.mini-cert::after,.big-cert::after{content:"";position:absolute;right:-14%;bottom:-26%;width:82%;height:52%;pointer-events:none;z-index:1;
+ background:radial-gradient(closest-side,rgba(212,175,55,.6),rgba(212,175,55,.18) 55%,transparent 72%);transform:rotate(-7deg)}
+.v-gold{--outer:#241a05;--outer2:#4a380d;--outer3:#0d0902;--paper:#fdf8ea;--paper2:#f3e5c3;--ink:#2a1f08;--acc:#a87b12;--acc2:#7c5a0a;--mut-c:#6d5c33}
+.v-navy{--outer:#0b1530;--outer2:#1b3268;--outer3:#050b1e;--paper:#16264e;--paper2:#0d1938;--ink:#f4f1e8;--acc:#e8c476;--acc2:#c9a24a;--mut-c:#c8cede}
+.v-black{--outer:#0a0a0c;--outer2:#26262c;--outer3:#000;--paper:#fdfaf1;--paper2:#efe6cf;--ink:#17130a;--acc:#a87b12;--acc2:#7c5a0a;--mut-c:#6d5c33}
+.v-white{--outer:#e9edf4;--outer2:#ffffff;--outer3:#cfd8e6;--paper:#ffffff;--paper2:#eef1f6;--ink:#14264a;--acc:#8a6410;--acc2:#b45309;--mut-c:#5a6a86}
+.mc-frame{position:absolute;inset:5.5% 4.5% 9.5%;z-index:2;border:2px solid var(--acc);outline:1px solid var(--acc);outline-offset:4px;border-radius:5px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5% 6%;gap:.9%;
+ background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.55),transparent 55%),linear-gradient(160deg,var(--paper),var(--paper2));
+ box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 0 0 6px rgba(212,175,55,.08)}
+.v-navy .mc-frame{background:radial-gradient(120% 90% at 50% 0%,rgba(232,196,118,.16),transparent 55%),linear-gradient(160deg,var(--paper),var(--paper2))}
+.v-white .mc-frame{box-shadow:0 10px 28px rgba(20,38,74,.18),inset 0 5px 0 #e8930c,inset 0 0 0 6px rgba(20,38,74,.05)}
+.mc-frame::before{content:"";position:absolute;left:50%;top:52%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.55;
+ background:repeating-radial-gradient(circle,transparent 0 5px,rgba(168,123,18,.10) 5px 6px),repeating-conic-gradient(from 0deg,rgba(168,123,18,.07) 0 4deg,transparent 4deg 9deg)}
+.mc-frame>*{position:relative;z-index:1}
+.cnr{position:absolute;width:6.5cqw;height:6.5cqw;border:0 solid var(--acc);opacity:.95;z-index:2;pointer-events:none}
+.cnr::after{content:"";position:absolute;width:1.5cqw;height:1.5cqw;background:var(--acc);transform:rotate(45deg)}
+.cnr.tl{top:1.6cqw;left:1.6cqw;border-top-width:2px;border-left-width:2px}.cnr.tl::after{top:-.75cqw;left:-.75cqw}
+.cnr.tr{top:1.6cqw;right:1.6cqw;border-top-width:2px;border-right-width:2px}.cnr.tr::after{top:-.75cqw;right:-.75cqw}
+.cnr.bl{bottom:1.6cqw;left:1.6cqw;border-bottom-width:2px;border-left-width:2px}.cnr.bl::after{bottom:-.75cqw;left:-.75cqw}
+.cnr.br{bottom:1.6cqw;right:1.6cqw;border-bottom-width:2px;border-right-width:2px}.cnr.br::after{bottom:-.75cqw;right:-.75cqw}
+.mc-crest{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;flex:none;
+ font-family:'Playfair Display',serif;font-weight:700;font-size:3.4cqw;color:#1a1205;
+ background:radial-gradient(circle at 32% 28%,#f9ecc0,#e8c476 45%,#b98a1e 80%,#8a6410);
+ border:2px solid rgba(122,90,10,.8);box-shadow:0 0 0 3px rgba(212,175,55,.25),0 6px 16px rgba(0,0,0,.3)}
+.mc-script{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:9cqw;line-height:1.02;letter-spacing:.01em}
+.mc-of{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:4cqw;line-height:1.1;color:var(--acc)}
+.mc-label{font-size:2.35cqw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);line-height:1.45;
+ border:1px solid var(--acc);border-radius:999px;padding:.55em 1.3em;background:rgba(212,175,55,.12);max-width:96%}
+.v-navy .mc-label{color:var(--acc)}
+.mc-presented{font-size:2.3cqw;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--mut-c);line-height:1.4}
+.mc-name{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:8.2cqw;line-height:1.08}
+.mc-rule{display:flex;align-items:center;gap:1.6cqw;width:62%}
+.mc-rule i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,var(--acc))}
+.mc-rule i:last-child{background:linear-gradient(90deg,var(--acc),transparent)}
+.mc-rule b{width:1.7cqw;height:1.7cqw;background:var(--acc);transform:rotate(45deg);flex:none}
+.mc-title{font-size:3.6cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:var(--ink);max-width:96%}
+.mc-title.long{font-size:3cqw}
+.mc-cat{font-size:2.7cqw;font-weight:700;color:var(--mut-c);line-height:1.4}
+.mc-foot{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-top:1%;gap:3%}
+.mc-date,.mc-rec{text-align:left;font-size:2.9cqw;line-height:1.35;min-width:26%}
+.mc-rec{text-align:right}
+.mc-date b,.mc-rec b{display:block;font-size:2.1cqw;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.mc-date span{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.6cqw}
+.mc-rec span{font-weight:800;letter-spacing:.04em}
+.mc-seal{position:relative;width:11.5cqw;height:11.5cqw;border-radius:50%;flex:none;display:grid;place-items:center;
+ background:repeating-conic-gradient(from 0deg,#e9c766 0 9deg,#b98a1e 9deg 18deg);
+ box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 2px 5px rgba(255,255,255,.55)}
+.mc-seal::before,.mc-seal::after{content:"";position:absolute;top:76%;width:26%;height:62%;z-index:0;
+ background:linear-gradient(180deg,#d4af37,#8a6410);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.mc-seal::before{left:14%;transform:rotate(14deg)}
+.mc-seal::after{right:14%;transform:rotate(-14deg)}
+.mc-seal b{position:relative;z-index:1;width:74%;height:74%;border-radius:50%;display:grid;place-items:center;
+ font-family:'Playfair Display',serif;font-weight:700;font-size:4cqw;color:#1a1205;
+ background:radial-gradient(circle at 32% 28%,#f9ecc0,#e8c476 50%,#c39a2e);border:1.5px dashed rgba(26,18,5,.6)}
+.mc-band{position:absolute;left:0;right:0;bottom:2.6%;z-index:2;text-align:center;font-size:2.15cqw;font-weight:800;
+ letter-spacing:.22em;text-transform:uppercase;color:#e8c476;text-shadow:0 1px 4px rgba(0,0,0,.5);padding:0 4%}
+.v-white .mc-band{color:#7c5a0a;text-shadow:none}
 .demo-meta{display:block;padding:14px 4px 0}
 .demo-meta b{display:block;font-family:'Sora';font-size:1.02rem;line-height:1.3}
 .demo-meta small{color:var(--mut);font-weight:700;font-size:.85rem}
@@ -1136,25 +1191,34 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 .cert-stage:active{cursor:grabbing}
 .zoom-wrap{transform-origin:center;will-change:transform;max-width:100%}
 .zoom-wrap>img{display:block;max-width:100%;max-height:72vh;width:auto;border-radius:10px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.big-cert{display:block;width:min(940px,92vw);aspect-ratio:1.414/1;border-radius:16px;container-type:inline-size;position:relative;overflow:hidden;
- box-shadow:0 36px 80px rgba(0,0,0,.6)}
-.big-cert .mc-frame{inset:3.6%;outline-offset:6px;gap:1.6%;padding:3% 7%}
-.big-cert .mc-label{font-size:1.85cqw}
-.big-cert .mc-name{font-size:5.6cqw}
-.big-cert .mc-title{font-size:4.3cqw}
+.big-cert{width:min(940px,94vw);border-radius:16px;box-shadow:0 36px 80px rgba(0,0,0,.6)}
+.big-cert .mc-frame{inset:5% 4.2% 8.5%;outline-offset:6px;padding:2% 6.5%;gap:.7%}
+.big-cert .cnr{width:3.6cqw;height:3.6cqw}
+.big-cert .cnr::after{width:.9cqw;height:.9cqw}
+.big-cert .mc-crest{width:5.2cqw;height:5.2cqw;font-size:2.2cqw}
+.big-cert .mc-script{font-size:6.2cqw}
+.big-cert .mc-of{font-size:2.9cqw}
+.big-cert .mc-label{font-size:1.7cqw}
+.big-cert .mc-presented{font-size:1.65cqw}
+.big-cert .mc-name{font-size:6cqw}
+.big-cert .mc-rule b{width:1.1cqw;height:1.1cqw}
+.big-cert .mc-title{font-size:2.7cqw}
+.big-cert .mc-title.long{font-size:2.35cqw}
 .big-cert .mc-cat{font-size:1.95cqw}
-.bc-focus{font-size:2.05cqw;line-height:1.55;max-width:86%;opacity:.92}
-.bc-rule{width:34%;height:2px;background:var(--acc);border-radius:2px;opacity:.85}
-.bc-bottom{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-top:1.5%;gap:3%}
-.bc-col{text-align:left;font-size:1.9cqw;line-height:1.5}
+.bc-focus{font-size:2cqw;line-height:1.55;max-width:88%;color:var(--mut-c);font-weight:600}
+.bc-bottom{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-top:.5%;gap:3%}
+.bc-col{text-align:left;font-size:2cqw;line-height:1.5;min-width:24%}
 .bc-col.right{text-align:right}
-.bc-col b{display:block;font-size:1.65cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-.bc-sig{font-family:'Segoe Script','Brush Script MT',cursive;font-size:2.9cqw;line-height:1.15;white-space:nowrap}
-.bc-seal{width:9.5cqw;height:9.5cqw;border-radius:50%;display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:3.6cqw;flex:none;
- background:radial-gradient(circle at 32% 28%,#f6e27a,#d4af37 55%,#8a6410);color:#1a1205;border:2px dashed rgba(26,18,5,.55);box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.bc-qr{width:10.5cqw;height:10.5cqw;overflow:hidden;background:#fff;border-radius:8px;padding:1cqw;display:grid;place-items:center;flex:none}
+.bc-col b{display:block;font-size:1.55cqw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.bc-col .bc-date{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:2.7cqw}
+.bc-sig{font-family:'Great Vibes',cursive;font-size:4.2cqw;line-height:1.15;white-space:nowrap;display:block}
+.bc-sealwrap{display:flex;align-items:flex-end;gap:2.2cqw;flex:none}
+.big-cert .mc-seal{width:9cqw;height:9cqw}
+.big-cert .mc-seal b{font-size:3.1cqw}
+.bc-qr{width:9.5cqw;height:9.5cqw;overflow:hidden;background:#fff;border:1px solid var(--acc);border-radius:8px;padding:.8cqw;display:grid;place-items:center;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .bc-qr img,.bc-qr canvas{width:100%!important;height:100%!important;display:block}
 .bc-qr span{font-size:1.35cqw;color:#333;font-weight:700;text-align:center;line-height:1.3;word-break:break-all;overflow:hidden}
+.big-cert .mc-band{font-size:1.55cqw;bottom:2.4%}
 .cert-details{margin-top:16px;padding:20px 24px;border-radius:18px;background:var(--card);border:1px solid var(--card-brd)}
 .cert-details dl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px}
 .cert-details dt{font-size:.74rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--cyan)}
@@ -1174,8 +1238,12 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 @media(pointer:coarse){.cert-modal{background:rgba(3,5,14,.94)}}
 body:not(.bn) .lang-bn-only{display:none!important}
 body.bn .lang-en-only{display:none!important}
-body.bn .mc-name,body.bn .mc-title,body.bn .demo-meta b,body.bn .bc-sig{font-family:'Hind Siliguri','Sora',sans-serif}
-body.bn .bc-sig{font-style:italic}
+body.bn .mc-script,body.bn .mc-of,body.bn .mc-name,body.bn .mc-title,body.bn .demo-meta b,body.bn .bc-sig,body.bn .mc-date span,body.bn .bc-col .bc-date{font-family:'Hind Siliguri','Sora',sans-serif;font-style:normal}
+body.bn .mc-script{font-size:7.6cqw;font-weight:700}body.bn .big-cert .mc-script{font-size:5.4cqw}
+body.bn .mc-name{font-size:7.4cqw;font-weight:700}body.bn .big-cert .mc-name{font-size:5.4cqw}
+body.bn .mc-label{letter-spacing:.02em;font-size:2.5cqw}body.bn .big-cert .mc-label{font-size:1.85cqw}
+body.bn .mc-presented{letter-spacing:.04em}
+body.bn .bc-sig{font-weight:700;font-size:3.4cqw}
 @media(prefers-reduced-motion:reduce){
  .cube,.cw1,.cw2{animation:none!important}
  .flip-inner{transition:none}
@@ -1344,7 +1412,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 <div id="progress" aria-hidden="true"></div>
 <header>
  <div class="wrap nav">
-  <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER logo — AS monogram"></a>
+  <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER — original gold AS logo"></a>
   <nav class="links" id="navLinks" aria-label="Main navigation">
    <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
    <a href="#projects">Projects</a><a href="#accounts">Accounts</a><a href="#certificates" class="nav-wide">Certificates</a><a href="#services">Services</a>
@@ -1753,7 +1821,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
  <div class="wrap">
   <div class="foot">
    <div>
-    <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER logo — AS monogram" loading="lazy" decoding="async"></a>
+    <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER — original gold AS logo" loading="lazy" decoding="async"></a>
     <p>Alamin Sikder — professional designer &amp; developer from Kalia, Narail, Bangladesh. Logo, website and app design and development for businesses everywhere.</p>
     <div class="foot-contact">
      <a href="https://wa.me/8801930604180" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><b>+880 1930-604180</b></a>
@@ -1813,7 +1881,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 <div class="modal" id="resumeModal" role="dialog" aria-label="Alamin Sikder resume">
  <div style="max-width:780px;width:100%">
   <div class="resume">
-   <div class="r-cover r-logo-band"><img src="assets/logo.png" alt="ALAMIN SIKDER logo — AS monogram" loading="lazy" decoding="async"></div>
+   <div class="r-cover r-logo-band"><img src="assets/logo.png" alt="ALAMIN SIKDER — original gold AS logo" loading="lazy" decoding="async"></div>
    <div class="r-body">
     <div class="r-head">
      <img src="assets/hero-full.jpg" alt="Alamin Sikder" loading="lazy" decoding="async">
@@ -2847,8 +2915,21 @@ function certLabel(){return LANG==="bn"?"নিজে ইস্যু করা 
 function certType(){return LANG==="bn"?"পোর্টফোলিও ডেমোনস্ট্রেশন সার্টিফিকেট":"Portfolio Demonstration Certificate"}
 function certHolder(){return LANG==="bn"?"আলামিন সিকদার":"ALAMIN SIKDER"}
 var CERT_VARIANTS=["v-gold","v-navy","v-black","v-white"];
-var CERT_RECORD_DATE={en:"2 January 2027",bn:"২ জানুয়ারি ২০২৭"};
-function certRecordId(i){return "AS-PORT-2027-"+("00"+(i+1)).slice(-3)}
+/* a different record date for every certificate, spread from July 2026 */
+var CERT_DATES=[[2026,7,6],[2026,7,13],[2026,7,19],[2026,7,27],[2026,8,1],[2026,8,10],[2026,8,16],[2026,8,23],[2026,8,31],[2026,9,5],[2026,9,12],[2026,9,18],[2026,9,27],[2026,10,2],[2026,10,10],[2026,10,16],[2026,10,23],[2026,11,1],[2026,11,6],[2026,11,12],[2026,11,20],[2026,11,27],[2026,12,3],[2026,12,12],[2026,12,19]];
+var CERT_MONTHS={en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+ enShort:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+ bn:["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"]};
+function certDate(i){var d=CERT_DATES[i];return LANG==="bn"?num(d[2])+" "+CERT_MONTHS.bn[d[1]-1]+" "+num(d[0]):d[2]+" "+CERT_MONTHS.en[d[1]-1]+" "+d[0]}
+function certDateShort(i){var d=CERT_DATES[i];return LANG==="bn"?num(d[2])+" "+CERT_MONTHS.bn[d[1]-1]+" "+num(d[0]):d[2]+" "+CERT_MONTHS.enShort[d[1]-1]+" "+d[0]}
+function certDateEN(i){var d=CERT_DATES[i];return d[2]+" "+CERT_MONTHS.en[d[1]-1]+" "+d[0]}
+function certNameDisplay(){return LANG==="bn"?"আলামিন সিকদার":"Alamin Sikder"}
+function certScript(){return LANG==="bn"?"সার্টিফিকেট":"Certificate"}
+function certOf(){return LANG==="bn"?"শিক্ষা ও অর্জন":"of Learning & Achievement"}
+function certPresented(){return LANG==="bn"?"এই সার্টিফিকেটটি গর্বের সঙ্গে প্রদান করা হলো":"This certificate is proudly presented to"}
+function certCorners(){return '<i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>'}
+function certBand(i){return '<span class="mc-band">'+certHolder()+' · '+(LANG==="bn"?"পোর্টফোলিও রেকর্ড":"Portfolio Record")+' · '+num(certRecordId(i))+'</span>'}
+function certRecordId(i){return "AS-PORT-2026-"+("00"+(i+1)).slice(-3)}
 function certCatLabel(cat){var idx=CERT_CATS.en.indexOf(cat);return LANG==="bn"&&idx>-1?CERT_CATS.bn[idx]:cat}
 var demoFilter="All",demoQuery="";
 window.__renderDemoCerts=function(){
@@ -2864,14 +2945,21 @@ window.__renderDemoCerts=function(){
    (c[0]+" "+DEMO_TITLES_BN[i]+" "+c[1]+" "+certCatLabel(c[1])+" "+certRecordId(i)).toLowerCase().indexOf(demoQuery)>-1;
   if(match)shown++;
   return '<button type="button" class="demo-card tilt'+(match?"":" hide")+'" data-demo-cert="'+i+'" aria-label="'+demoTitle(i)+' — '+certLabel()+', '+certType()+' — '+certHolder()+'">'+
-   '<span class="mini-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+
+   '<span class="mini-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+certCorners()+
+   '<span class="mc-crest">AS</span>'+
+   '<span class="mc-script">'+certScript()+'</span>'+
+   '<span class="mc-of">'+certOf()+'</span>'+
    '<span class="mc-label">'+certLabel()+'</span>'+
-   '<span class="mc-name">'+certHolder()+'</span>'+
-   '<span class="mc-title">'+demoTitle(i)+'</span>'+
+   '<span class="mc-presented">'+certPresented()+'</span>'+
+   '<span class="mc-name">'+certNameDisplay()+'</span>'+
+   '<span class="mc-rule"><i></i><b></b><i></i></span>'+
+   '<span class="mc-title'+(demoTitle(i).length>30?" long":"")+'">'+demoTitle(i)+'</span>'+
    '<span class="mc-cat">'+certCatLabel(c[1])+' · '+certType()+'</span>'+
-   '<span class="mc-foot"><span>'+num(certRecordId(i))+'</span><span class="mc-seal">AS</span><span>'+(bn?"২ জানু ২০২৭":"2 Jan 2027")+'</span></span>'+
-   '</span></span>'+
-   '<span class="demo-meta"><b>'+demoTitle(i)+'</b><small>'+certCatLabel(c[1])+' · '+(bn?"দেখতে চাপ দিন":"Tap to view")+' · '+num(certRecordId(i))+'</small></span>'+
+   '<span class="mc-foot"><span class="mc-date"><b>'+(bn?"রেকর্ডের তারিখ":"Record Date")+'</b><span>'+certDateShort(i)+'</span></span>'+
+   '<span class="mc-seal"><b>AS</b></span>'+
+   '<span class="mc-rec"><b>'+(bn?"রেকর্ড আইডি":"Record ID")+'</b><span>'+num(certRecordId(i))+'</span></span></span>'+
+   '</span>'+certBand(i)+'</span>'+
+   '<span class="demo-meta"><b>'+demoTitle(i)+'</b><small>'+certCatLabel(c[1])+' · '+certDate(i)+' · '+(bn?"দেখতে চাপ দিন":"Tap to view")+'</small></span>'+
    '</button>';
  }).join("");
  $("#certCount").textContent=bn?("দেখানো হচ্ছে "+num(shown)+" / "+num(DEMO_CERTS.length)+"টি সার্টিফিকেট"):("Showing "+shown+" of "+DEMO_CERTS.length+" certificates");
@@ -3008,25 +3096,29 @@ function demoCertURL(i){
 }
 function bigCertHTML(i){
  var bn=LANG==="bn",c=DEMO_CERTS[i];
- return '<span class="big-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+
+ return '<span class="big-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+certCorners()+
+  '<span class="mc-crest">AS</span>'+
+  '<span class="mc-script">'+certScript()+'</span>'+
+  '<span class="mc-of">'+certOf()+'</span>'+
   '<span class="mc-label">'+certLabel()+'</span>'+
-  '<span class="mc-cat">'+certType()+'</span>'+
-  '<span class="mc-name">'+certHolder()+'</span>'+
-  '<span class="bc-rule"></span>'+
-  '<span class="mc-title">'+demoTitle(i)+'</span>'+
+  '<span class="mc-presented">'+certPresented()+'</span>'+
+  '<span class="mc-name">'+certNameDisplay()+'</span>'+
+  '<span class="mc-rule"><i></i><b></b><i></i></span>'+
+  '<span class="mc-title'+(demoTitle(i).length>30?" long":"")+'">'+demoTitle(i)+'</span>'+
+  '<span class="mc-cat">'+certCatLabel(c[1])+' · '+certType()+'</span>'+
   '<span class="bc-focus">'+(bn?c[3]:c[2])+' '+
    certT("This portfolio record reflects a learning focus and project practice. It is self-issued for portfolio presentation and is not an accredited qualification.",
          "এই পোর্টফোলিও রেকর্ডটি শিক্ষার ক্ষেত্র ও প্রজেক্ট অনুশীলনের প্রতিফলন। এটি পোর্টফোলিও উপস্থাপনার জন্য নিজে ইস্যু করা এবং স্বীকৃত যোগ্যতা নয়।")+'</span>'+
   '<span class="bc-bottom">'+
-   '<span class="bc-col"><b>'+certT("Portfolio Record ID","পোর্টফোলিও রেকর্ড আইডি")+'</b>'+num(certRecordId(i))+
-    '<b style="margin-top:.6em">'+certT("Record Date","রেকর্ডের তারিখ")+'</b>'+(bn?CERT_RECORD_DATE.bn:CERT_RECORD_DATE.en)+'</span>'+
-   '<span class="bc-seal">AS</span>'+
-   '<span class="bc-qr" id="certQr"><span>QR</span></span>'+
-   '<span class="bc-col right"><span class="bc-sig">'+(bn?"আলামিন সিকদার":"Alamin Sikder")+'</span>'+
+   '<span class="bc-col"><b>'+certT("Record Date","রেকর্ডের তারিখ")+'</b><span class="bc-date">'+certDate(i)+'</span>'+
+    '<b style="margin-top:.5em">'+certT("Portfolio Record ID","পোর্টফোলিও রেকর্ড আইডি")+'</b>'+num(certRecordId(i))+'</span>'+
+   '<span class="bc-sealwrap"><span class="mc-seal"><b>AS</b></span>'+
+   '<span class="bc-qr" id="certQr"><span>QR</span></span></span>'+
+   '<span class="bc-col right"><span class="bc-sig">'+certNameDisplay()+'</span>'+
     '<b>'+certT("Portfolio Signature","পোর্টফোলিও স্বাক্ষর")+'</b>'+
     certT("Not an external authority","বাহ্যিক কর্তৃপক্ষ নয়")+'</span>'+
   '</span>'+
-  '</span></span>';
+  '</span>'+certBand(i)+'</span>';
 }
 function showDemoCert(i,pushHash){
  var bn=LANG==="bn",c=DEMO_CERTS[i];
@@ -3039,7 +3131,7 @@ function showDemoCert(i,pushHash){
   [certT("Issuing label","ইস্যু লেবেল"),certLabel()],
   [certT("Type","ধরন"),certType()],
   [certT("Portfolio Record ID","পোর্টফোলিও রেকর্ড আইডি"),num(certRecordId(i))],
-  [certT("Record date","রেকর্ডের তারিখ"),bn?CERT_RECORD_DATE.bn:CERT_RECORD_DATE.en],
+  [certT("Record date","রেকর্ডের তারিখ"),certDate(i)],
   [certT("Holder","ধারক"),certHolder()],
   [certT("Details link (QR)","বিস্তারিত লিংক (QR)"),demoCertURL(i)]
  ])+'<p style="color:var(--mut);margin-top:14px;font-size:.93rem">'+
@@ -3066,60 +3158,110 @@ function downloadDemoPDF(i){
   if(!ok)return;
   var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"landscape"});
   var W=297,H=210,variant=CERT_VARIANTS[i%4];
-  var pal={"v-gold":{bg:[253,248,236],ink:[42,31,8],acc:[168,123,18]},
-           "v-navy":{bg:[11,21,48],ink:[244,241,232],acc:[232,196,118]},
-           "v-black":{bg:[10,10,12],ink:[244,241,232],acc:[232,196,118]},
-           "v-white":{bg:[255,255,255],ink:[20,24,36],acc:[138,100,16]}}[variant];
-  doc.setFillColor(pal.bg[0],pal.bg[1],pal.bg[2]);doc.rect(0,0,W,H,"F");
-  doc.setDrawColor(pal.acc[0],pal.acc[1],pal.acc[2]);doc.setLineWidth(1.1);doc.rect(10,10,W-20,H-20);
-  doc.setLineWidth(0.35);doc.rect(14,14,W-28,H-28);
-  function center(t,y,size,bold,color){
-   doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);
-   doc.setTextColor(color[0],color[1],color[2]);doc.text(t,W/2,y,{align:"center"});
+  var pal={"v-gold":{outer:[36,26,5],paper:[253,248,234],ink:[42,31,8],acc:[168,123,18],mut:[109,92,51],band:[232,196,118]},
+           "v-navy":{outer:[11,21,48],paper:[22,38,78],ink:[244,241,232],acc:[232,196,118],mut:[200,206,222],band:[232,196,118]},
+           "v-black":{outer:[10,10,12],paper:[253,250,241],ink:[23,19,10],acc:[168,123,18],mut:[109,92,51],band:[232,196,118]},
+           "v-white":{outer:[233,237,244],paper:[255,255,255],ink:[20,38,74],acc:[138,100,16],mut:[90,106,134],band:[124,90,10]}}[variant];
+  function fill(col){doc.setFillColor(col[0],col[1],col[2])}
+  function draw(col){doc.setDrawColor(col[0],col[1],col[2])}
+  function text(col){doc.setTextColor(col[0],col[1],col[2])}
+  function center(t,y,font,style,size,col,space){
+   doc.setFont(font,style);doc.setFontSize(size);text(col);
+   if(doc.setCharSpace)doc.setCharSpace(space||0);
+   doc.text(t,W/2,y,{align:"center"});
+   if(doc.setCharSpace)doc.setCharSpace(0);
   }
-  center("SELF-ISSUED LEARNING & ACHIEVEMENT CERTIFICATE",34,12.5,true,pal.acc);
-  center("Portfolio Demonstration Certificate",43,11,false,pal.ink);
-  center("ALAMIN SIKDER",66,34,true,pal.ink);
-  doc.setDrawColor(pal.acc[0],pal.acc[1],pal.acc[2]);doc.setLineWidth(0.8);doc.line(W/2-42,73,W/2+42,73);
-  var titleLines=doc.splitTextToSize(c[0],W-90);
-  doc.setFont("helvetica","bold");doc.setFontSize(24);doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
-  doc.text(titleLines,W/2,88,{align:"center"});
-  var ty=88+titleLines.length*10;
-  doc.setFont("helvetica","normal");doc.setFontSize(11.5);doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
-  doc.text(doc.splitTextToSize(c[2]+" This portfolio record reflects a learning focus and project practice. It is self-issued for portfolio presentation and is not an accredited qualification.",W-110),W/2,ty+4,{align:"center"});
-  /* seal */
-  doc.setFillColor(212,175,55);doc.circle(W/2,168,15,"F");
-  doc.setDrawColor(138,100,16);doc.setLineWidth(0.5);doc.circle(W/2,168,12.5);
-  doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(26,18,5);
-  doc.text("AS",W/2,173,{align:"center"});
-  /* record + date */
-  doc.setFontSize(10);doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
-  doc.setFont("helvetica","bold");doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
-  doc.text("PORTFOLIO RECORD ID",24,158);
-  doc.setFont("helvetica","normal");doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
-  doc.text(certRecordId(i),24,165);
-  doc.setFont("helvetica","bold");doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
-  doc.text("RECORD DATE",24,176);
-  doc.setFont("helvetica","normal");doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
-  doc.text(CERT_RECORD_DATE.en,24,183);
-  /* signature */
-  doc.setFont("times","italic");doc.setFontSize(19);doc.text("Alamin Sikder",W-24,162,{align:"right"});
-  doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
-  doc.text("PORTFOLIO SIGNATURE",W-24,170,{align:"right"});
-  doc.setFont("helvetica","normal");doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
-  doc.text("Not an external authority",W-24,177,{align:"right"});
-  /* QR from the preview if it rendered */
+  /* dark outer frame + gold band, cream paper panel (like the real certificates) */
+  fill(pal.outer);doc.rect(0,0,W,H,"F");
+  draw(pal.band);doc.setLineWidth(0.5);doc.rect(5,5,W-10,H-10);
+  fill(pal.paper);doc.rect(13,11,W-26,H-29,"F");
+  draw(pal.acc);doc.setLineWidth(0.9);doc.rect(16,14,W-32,H-35);
+  doc.setLineWidth(0.3);doc.rect(18.5,16.5,W-37,H-40);
+  /* corner flourishes */
+  doc.setLineWidth(0.7);
+  [[21,19,1,1],[W-21,19,-1,1],[21,H-21,1,-1],[W-21,H-21,-1,-1]].forEach(function(k){
+   doc.line(k[0],k[1],k[0]+13*k[2],k[1]);doc.line(k[0],k[1],k[0],k[1]+13*k[3]);
+   fill(pal.acc);doc.circle(k[0],k[1],1.1,"F");
+  });
+  /* crest */
+  fill([212,175,55]);doc.circle(W/2,27,7.5,"F");
+  draw([122,90,10]);doc.setLineWidth(0.4);doc.circle(W/2,27,6.2);
+  doc.setFont("times","bold");doc.setFontSize(11);text([26,18,5]);
+  doc.text("AS",W/2,30.8,{align:"center"});
+  center("Certificate",46,"times","italic",38,pal.ink);
+  center("of Learning & Achievement",54.5,"times","italic",15,pal.acc);
+  /* self-issued label pill */
+  draw(pal.acc);doc.setLineWidth(0.4);
+  if(variant!=="v-navy"){fill([250,240,205]);doc.roundedRect(W/2-62,58.5,124,8.5,4.2,4.2,"FD")}
+  else doc.roundedRect(W/2-62,58.5,124,8.5,4.2,4.2);
+  center("SELF-ISSUED LEARNING & ACHIEVEMENT CERTIFICATE",64.3,"helvetica","bold",8,pal.acc,1.1);
+  center("THIS CERTIFICATE IS PROUDLY PRESENTED TO",72.5,"helvetica","bold",7.5,pal.mut,2);
+  center("Alamin Sikder",86,"times","italic",36,pal.ink);
+  draw(pal.acc);doc.setLineWidth(0.6);doc.line(W/2-46,90.5,W/2-4,90.5);doc.line(W/2+4,90.5,W/2+46,90.5);
+  fill(pal.acc);doc.triangle(W/2,88.4,W/2+2.1,90.5,W/2,92.6,"F");doc.triangle(W/2,88.4,W/2-2.1,90.5,W/2,92.6,"F");
+  var titleLines=doc.splitTextToSize(c[0].toUpperCase(),W-95);
+  doc.setFont("helvetica","bold");doc.setFontSize(14.5);text(pal.ink);
+  if(doc.setCharSpace)doc.setCharSpace(1.6);
+  doc.text(titleLines,W/2,99,{align:"center"});
+  if(doc.setCharSpace)doc.setCharSpace(0);
+  var y=99+titleLines.length*7;
+  center(c[1]+"  ·  Portfolio Demonstration Certificate",y+1,"helvetica","bold",9.5,pal.mut);
+  doc.setFont("helvetica","normal");doc.setFontSize(10.5);text(pal.mut);
+  doc.text(doc.splitTextToSize(c[2]+" This portfolio record reflects a learning focus and project practice. It is self-issued for portfolio presentation and is not an accredited qualification.",W-115),W/2,y+8,{align:"center"});
+  /* record date + ID (left), like the issue block on the real certificates */
+  doc.setFont("helvetica","bold");doc.setFontSize(7.5);text(pal.acc);
+  if(doc.setCharSpace)doc.setCharSpace(1.4);
+  doc.text("RECORD DATE",26,158);
+  if(doc.setCharSpace)doc.setCharSpace(0);
+  doc.setFont("times","italic");doc.setFontSize(14);text(pal.ink);
+  doc.text(certDateEN(i),26,165.5);
+  doc.setFont("helvetica","bold");doc.setFontSize(7.5);text(pal.acc);
+  if(doc.setCharSpace)doc.setCharSpace(1.4);
+  doc.text("PORTFOLIO RECORD ID",26,173);
+  if(doc.setCharSpace)doc.setCharSpace(0);
+  doc.setFont("helvetica","bold");doc.setFontSize(9.5);text(pal.ink);
+  doc.text(certRecordId(i),26,179.5);
+  /* rosette seal with ribbons */
+  fill([138,100,16]);
+  doc.triangle(W/2-8,172,W/2-1.5,172,W/2-6.5,188,"F");
+  doc.triangle(W/2+8,172,W/2+1.5,172,W/2+6.5,188,"F");
+  for(var k=0;k<24;k++){
+   var a=k*Math.PI/12;
+   fill(k%2?[185,138,30]:[233,199,102]);
+   doc.circle(W/2+Math.cos(a)*11,164+Math.sin(a)*11,3.1,"F");
+  }
+  fill([212,175,55]);doc.circle(W/2,164,12.5,"F");
+  fill([246,226,122]);doc.circle(W/2,164,9.6,"F");
+  draw([122,90,10]);doc.setLineWidth(0.4);
+  if(doc.setLineDashPattern)doc.setLineDashPattern([1,1],0);
+  doc.circle(W/2,164,8.4);
+  if(doc.setLineDashPattern)doc.setLineDashPattern([],0);
+  doc.setFont("times","bold");doc.setFontSize(14);text([26,18,5]);
+  doc.text("AS",W/2,168.8,{align:"center"});
+  /* QR from the preview if it rendered — opens this portfolio record only */
   var qrImg=$("#certQr img"),qrCanvas=$("#certQr canvas"),qrData=null;
   try{
    if(qrCanvas)qrData=qrCanvas.toDataURL("image/png");
    else if(qrImg&&qrImg.src.indexOf("data:")===0)qrData=qrImg.src;
   }catch(e){}
   if(qrData){
-   doc.setFillColor(255,255,255);doc.roundedRect(W/2+34,146,34,34,2,2,"F");
-   doc.addImage(qrData,"PNG",W/2+36,148,30,30);
+   fill([255,255,255]);draw(pal.acc);doc.setLineWidth(0.4);
+   doc.roundedRect(W/2+24,148,32,32,2,2,"FD");
+   doc.addImage(qrData,"PNG",W/2+26,150,28,28);
   }
-  doc.setFontSize(8.5);doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
-  doc.text(demoCertURL(i),W/2,196,{align:"center"});
+  /* portfolio signature (right) */
+  doc.setFont("times","italic");doc.setFontSize(20);text(pal.ink);
+  doc.text("Alamin Sikder",W-26,162,{align:"right"});
+  draw(pal.acc);doc.setLineWidth(0.4);doc.line(W-78,166,W-26,166);
+  doc.setFont("helvetica","bold");doc.setFontSize(7.5);text(pal.acc);
+  if(doc.setCharSpace)doc.setCharSpace(1.4);
+  doc.text("PORTFOLIO SIGNATURE",W-26,172,{align:"right"});
+  if(doc.setCharSpace)doc.setCharSpace(0);
+  doc.setFont("helvetica","normal");doc.setFontSize(9);text(pal.mut);
+  doc.text("Not an external authority",W-26,178.5,{align:"right"});
+  /* bottom record band */
+  center(demoCertURL(i),197.5,"helvetica","normal",7.5,pal.band);
+  center("ALAMIN SIKDER  ·  PORTFOLIO RECORD  ·  "+certRecordId(i),204.5,"helvetica","bold",8,pal.band,1.8);
   doc.save("Alamin-Sikder-"+c[0].replace(/[^A-Za-z0-9]+/g,"-")+"-Portfolio-Certificate.pdf");
  });
 }
@@ -3135,13 +3277,12 @@ window.__certLangRefresh=function(){
   else showDemoCert(certState.i,false);
  }
 };
-/* deep link: #cert=AS-PORT-2027-001 opens that portfolio record */
+/* deep link: #cert=AS-PORT-2026-001 opens that portfolio record */
 function openCertFromHash(){
- var m=/^#cert=(AS-PORT-2027-\d{3})$/.exec(window.location.hash||"");
+ var m=/^#cert=AS-PORT-\d{4}-(\d{3})$/.exec(window.location.hash||"");
  if(!m)return;
- for(var i=0;i<DEMO_CERTS.length;i++){
-  if(certRecordId(i)===m[1]){showDemoCert(i,false);return}
- }
+ var idx=parseInt(m[1],10)-1;
+ if(idx>=0&&idx<DEMO_CERTS.length)showDemoCert(idx,false);
 }
 window.addEventListener("hashchange",openCertFromHash);
 window.__renderExpertise();
