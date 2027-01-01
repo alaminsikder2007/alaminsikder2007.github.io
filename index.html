@@ -978,6 +978,209 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
 .pd-demo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:16px 18px;border:1px dashed rgba(212,175,55,.5);border-radius:16px}
 .pd-demo p{color:var(--mut);font-size:.94rem;flex:1;min-width:200px}
 @media(max-width:620px){.proj-detail .pd-body{padding:22px 20px 26px}.pd-feats{grid-template-columns:1fr}}
+
+/* ===== v10 FULL 3D TRANSFORMATION — depth, tilt, glare, certificates =====
+   Same gold/navy identity, content and links. Real perspective on every
+   grid, spring-return tilt with light glare, extruded 3D buttons,
+   flip-card expertise, floating 3D cubes and a certificate gallery. */
+.grid,.gallery,.certs,.acct-grid,.demo-grid,.expertise-grid{perspective:1300px}
+.card{background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.028) 55%,rgba(212,175,55,.05));
+ border:1px solid var(--card-brd);transform-style:preserve-3d;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -14px 28px rgba(0,0,0,.16),0 18px 42px rgba(0,0,0,.34);
+ transition:transform .6s cubic-bezier(.18,1.45,.32,1),opacity .65s ease,border-color .3s,box-shadow .35s}
+html[data-theme="light"] .card{background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.82) 55%,rgba(212,175,55,.10));
+ box-shadow:inset 0 1px 0 #fff,inset 0 -14px 28px rgba(138,100,16,.07),0 18px 40px rgba(40,45,70,.15)}
+.card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 34px 64px rgba(0,0,0,.46),0 0 0 1px rgba(212,175,55,.28),0 14px 44px rgba(212,175,55,.14)}
+.tilt{position:relative}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s;
+ background:radial-gradient(560px circle at var(--gx,50%) var(--gy,50%),rgba(246,226,122,.20),rgba(255,255,255,.06) 42%,transparent 68%)}
+.tilt.tilting::before{opacity:1}
+.tilt.tilting{transition:transform .12s ease-out,opacity .65s ease,border-color .3s,box-shadow .35s}
+.card .ic,.step .num,.cert .seal{transform:translateZ(34px)}
+.card h3{transform:translateZ(20px)}
+.card .tags,.card .proj-links{transform:translateZ(14px)}
+@keyframes tapBounce{0%{scale:1}35%{scale:.965}65%{scale:1.018}100%{scale:1}}
+.tap-bounce{animation:tapBounce .45s cubic-bezier(.2,1.6,.35,1)}
+/* extruded 3D buttons */
+.btn{transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,1.4,.35,1),box-shadow .22s}
+.btn-grad{box-shadow:0 6px 0 #8a6410,0 20px 38px rgba(212,175,55,.34)}
+.btn-grad:hover{transform:translateY(-3px);box-shadow:0 9px 0 #8a6410,0 26px 46px rgba(212,175,55,.44)}
+.btn-grad:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6410,0 10px 22px rgba(212,175,55,.3)}
+.btn-ghost{box-shadow:0 6px 0 rgba(0,0,0,.34),0 18px 34px rgba(0,0,0,.26)}
+.btn-ghost:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.34),0 24px 42px rgba(0,0,0,.3)}
+.btn-ghost:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.34),0 10px 20px rgba(0,0,0,.24)}
+html[data-theme="light"] .btn-ghost{box-shadow:0 6px 0 rgba(138,100,16,.35),0 18px 34px rgba(40,45,70,.16)}
+html[data-theme="light"] .btn-ghost:active{box-shadow:0 2px 0 rgba(138,100,16,.35),0 10px 20px rgba(40,45,70,.14)}
+.filters button,.lang-btn,.icon-btn{box-shadow:0 4px 0 rgba(0,0,0,.3),0 12px 24px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s,background .25s,color .25s}
+.filters button:active,.lang-btn:active,.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.filters button.on{box-shadow:0 5px 0 #8a6410,0 16px 32px rgba(212,175,55,.4)}
+.soc-tile{transform-style:preserve-3d;box-shadow:0 5px 0 rgba(0,0,0,.38),0 14px 28px rgba(0,0,0,.3)}
+.soc-tile:hover{transform:translateY(-4px) rotateX(10deg) rotateY(-8deg) scale(1.06)}
+.soc-card{transform-style:preserve-3d;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.3)}
+/* nav */
+.links a{transition:color .25s,background .25s,transform .25s}
+.links a:hover{transform:translateY(-2px)}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.links a:hover::after,.links a.active::after{transform:scaleX(1)}
+.nav-wide{display:none}
+@media(min-width:1281px){.nav-wide{display:flex}}
+/* hero 3D name + roles + cubes */
+.hero-copy{perspective:900px}
+.name-line .ltr{transition:transform .35s cubic-bezier(.2,1.5,.35,1);text-shadow:0 2px 0 rgba(138,100,16,.55),0 5px 0 rgba(0,0,0,.28),0 14px 30px rgba(0,0,0,.45)}
+.name-line.surname .ltr{text-shadow:none;filter:drop-shadow(0 3px 0 rgba(138,100,16,.6)) drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.name-line .ltr:hover{transform:translateY(-9px) rotateX(22deg) scale(1.06)}
+.hero-roles{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:16px;font-family:'Sora';font-weight:700;font-size:clamp(.92rem,2vw,1.05rem)}
+.hero-roles span{padding:7px 15px;border-radius:999px;background:linear-gradient(155deg,rgba(212,175,55,.18),rgba(255,255,255,.04));border:1px solid rgba(212,175,55,.45);box-shadow:0 5px 0 rgba(0,0,0,.3),0 14px 28px rgba(0,0,0,.26);transform-style:preserve-3d}
+.hero-roles i{color:var(--cyan);font-style:normal;font-weight:800}
+body.bn .hero-roles{font-family:'Hind Siliguri','Sora',sans-serif}
+.cube-wrap{position:absolute;z-index:4;width:56px;height:56px;perspective:640px;pointer-events:none}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:cubeSpin 16s linear infinite}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:.95rem;color:#f6e27a;
+ background:linear-gradient(150deg,rgba(212,175,55,.22),rgba(10,15,34,.55));border:1.5px solid rgba(212,175,55,.65);border-radius:10px;backface-visibility:visible}
+.cube i:nth-child(1){transform:rotateY(0) translateZ(28px)}
+.cube i:nth-child(2){transform:rotateY(90deg) translateZ(28px)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(28px)}
+.cube i:nth-child(4){transform:rotateY(270deg) translateZ(28px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(28px)}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(28px)}
+@keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.cw1{top:6%;left:-2%;animation:floaty 6s ease-in-out infinite}
+.cw2{bottom:30%;left:-5%;width:42px;height:42px;animation:floaty 7s ease-in-out 1.2s infinite}
+.cw2 .cube{animation-duration:20s;animation-direction:reverse}
+.cw2 .cube i{font-size:.72rem}
+.cw2 .cube i:nth-child(1){transform:rotateY(0) translateZ(21px)}
+.cw2 .cube i:nth-child(2){transform:rotateY(90deg) translateZ(21px)}
+.cw2 .cube i:nth-child(3){transform:rotateY(180deg) translateZ(21px)}
+.cw2 .cube i:nth-child(4){transform:rotateY(270deg) translateZ(21px)}
+.cw2 .cube i:nth-child(5){transform:rotateX(90deg) translateZ(21px)}
+.cw2 .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(21px)}
+.portrait{transform-style:preserve-3d}
+.portrait .tag{transform:translateZ(46px)}
+.chip-float{transform-style:preserve-3d;box-shadow:0 8px 0 rgba(0,0,0,.26),0 22px 40px rgba(0,0,0,.4)}
+/* expertise flip cards */
+.subhead{display:flex;align-items:center;gap:14px;margin:44px 0 6px;font-family:'Sora';font-weight:800;font-size:1.22rem}
+body.bn .subhead{font-family:'Hind Siliguri','Sora',sans-serif}
+.subhead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.5),transparent)}
+.subhint{color:var(--mut);font-size:.92rem;font-weight:600}
+.expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.flip{height:216px;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:20px}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.85,.25,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;border-radius:20px;padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.03) 55%,rgba(212,175,55,.07));border:1px solid var(--card-brd);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 44px rgba(0,0,0,.36);display:flex;flex-direction:column}
+html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(255,255,255,.85) 55%,rgba(212,175,55,.12));box-shadow:inset 0 1px 0 #fff,0 20px 42px rgba(40,45,70,.15)}
+.flip-back{transform:rotateY(180deg)}
+.flip .ic{width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,rgba(212,175,55,.3),rgba(138,100,16,.16));border:1px solid rgba(212,175,55,.55);
+ display:grid;place-items:center;color:var(--cyan);margin-bottom:15px;box-shadow:0 7px 0 rgba(0,0,0,.28),0 16px 30px rgba(0,0,0,.3);transform:translateZ(30px)}
+.flip .ic svg{width:27px;height:27px}
+.flip h3{font-size:1.13rem;line-height:1.3}
+.flip p{color:var(--mut);font-size:.93rem;margin-top:7px}
+.flip .flip-hint{margin-top:auto;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.flip .tags{margin:12px 0 0}
+/* certificates */
+.cert-open{display:block;width:100%;padding:0;border:none;background:#fff;cursor:pointer;position:relative}
+.cert-open img{width:100%;aspect-ratio:4/2.95;object-fit:cover;object-position:top center}
+.verified-badge{position:absolute;top:12px;left:12px;z-index:2;background:linear-gradient(92deg,#f6e27a,#d4af37);color:#1a1205;
+ font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.cert-view{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-weight:800;font-size:.9rem;color:var(--cyan)}
+.honesty{margin-top:26px;padding:20px 24px;border-radius:18px;border:1.5px dashed rgba(212,175,55,.6);
+ background:linear-gradient(155deg,rgba(212,175,55,.12),rgba(255,255,255,.03));font-size:.97rem;color:var(--txt)}
+.honesty b{color:var(--cyan)}
+.honesty p{color:var(--mut);margin-top:6px}
+.cert-tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.cert-search{flex:1;min-width:min(320px,100%);display:flex;align-items:center;gap:11px;padding:0 18px;min-height:52px;border-radius:999px;
+ background:var(--input);border:1px solid var(--card-brd);box-shadow:inset 0 3px 10px rgba(0,0,0,.22)}
+.cert-search svg{width:20px;height:20px;color:var(--cyan);flex:none}
+.cert-search input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--txt);font:inherit;font-size:1rem;min-height:50px}
+.cert-count{font-weight:800;color:var(--mut);font-size:.92rem}
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.demo-card{background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:18px}
+.demo-card.hide{display:none}
+.mini-cert{display:block;aspect-ratio:1.414/1;border-radius:14px;container-type:inline-size;position:relative;overflow:hidden;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 24px 48px rgba(0,0,0,.42);transform-style:preserve-3d}
+.mc-frame{position:absolute;inset:4.5%;border:2px solid var(--acc);outline:1px solid var(--acc);outline-offset:4px;border-radius:6px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4% 6%;gap:2.2%}
+.mc-label{font-size:3.1cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);line-height:1.35}
+.mc-name{font-family:'Sora';font-size:7.4cqw;font-weight:800;letter-spacing:.05em;line-height:1.1}
+.mc-title{font-family:'Sora';font-size:5.6cqw;font-weight:700;line-height:1.2;color:var(--acc)}
+.mc-cat{font-size:3.2cqw;font-weight:700;opacity:.82;line-height:1.4}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:2%;font-size:3cqw;font-weight:800;letter-spacing:.05em}
+.mc-seal{width:11cqw;height:11cqw;border-radius:50%;display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:4cqw;
+ background:radial-gradient(circle at 32% 28%,#f6e27a,#d4af37 55%,#8a6410);color:#1a1205;border:2px dashed rgba(26,18,5,.55);
+ box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.v-gold{--acc:#a87b12;background:linear-gradient(150deg,#fdf8ec,#f6ead0 60%,#ecd9ac);color:#2a1f08}
+.v-navy{--acc:#e8c476;background:linear-gradient(150deg,#13234f,#0b1530 60%,#081026);color:#f4f1e8}
+.v-black{--acc:#e8c476;background:linear-gradient(150deg,#232329,#0a0a0c 60%,#050506);color:#f4f1e8}
+.v-white{--acc:#8a6410;background:linear-gradient(150deg,#ffffff,#eef1f6 60%,#dde4ef);color:#141824}
+.demo-meta{display:block;padding:14px 4px 0}
+.demo-meta b{display:block;font-family:'Sora';font-size:1.02rem;line-height:1.3}
+.demo-meta small{color:var(--mut);font-weight:700;font-size:.85rem}
+.cert-empty{display:none;margin-top:28px;text-align:center;color:var(--mut);font-weight:700;padding:34px 20px;border:1px dashed var(--card-brd);border-radius:18px}
+.cert-empty.show{display:block}
+/* certificate lightbox */
+.cert-modal{position:fixed;inset:0;z-index:95;background:#03050e;display:none;flex-direction:column;overflow-y:auto;
+ padding:18px 14px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cert-modal.open{display:flex}
+.cert-shell{width:min(1020px,100%);margin:0 auto;display:flex;flex-direction:column;animation:modalIn .55s cubic-bezier(.2,1.25,.35,1)}
+.cert-actions{order:3}.cert-details{order:4}
+@keyframes modalIn{from{opacity:0;transform:perspective(1100px) rotateX(9deg) translateY(38px) scale(.96)}}
+.modal.open .proj-detail,.modal.open .resume{animation:modalIn .55s cubic-bezier(.2,1.25,.35,1)}
+.cert-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cert-bar h3{font-size:1.08rem;margin-right:auto;line-height:1.3}
+.cert-tool{min-width:46px;min-height:46px;padding:9px 16px;border-radius:13px;border:1px solid var(--card-brd);background:var(--card);
+ color:var(--txt);font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.32)}
+.cert-tool:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.32)}
+.cert-stage{overflow:hidden;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--card-brd);
+ display:grid;place-items:center;padding:16px;touch-action:none;cursor:grab}
+.cert-stage:active{cursor:grabbing}
+.zoom-wrap{transform-origin:center;will-change:transform;max-width:100%}
+.zoom-wrap>img{display:block;max-width:100%;max-height:72vh;width:auto;border-radius:10px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.big-cert{display:block;width:min(940px,92vw);aspect-ratio:1.414/1;border-radius:16px;container-type:inline-size;position:relative;overflow:hidden;
+ box-shadow:0 36px 80px rgba(0,0,0,.6)}
+.big-cert .mc-frame{inset:3.6%;outline-offset:6px;gap:1.6%;padding:3% 7%}
+.big-cert .mc-label{font-size:1.85cqw}
+.big-cert .mc-name{font-size:5.6cqw}
+.big-cert .mc-title{font-size:4.3cqw}
+.big-cert .mc-cat{font-size:1.95cqw}
+.bc-focus{font-size:2.05cqw;line-height:1.55;max-width:86%;opacity:.92}
+.bc-rule{width:34%;height:2px;background:var(--acc);border-radius:2px;opacity:.85}
+.bc-bottom{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-top:1.5%;gap:3%}
+.bc-col{text-align:left;font-size:1.9cqw;line-height:1.5}
+.bc-col.right{text-align:right}
+.bc-col b{display:block;font-size:1.65cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.bc-sig{font-family:'Segoe Script','Brush Script MT',cursive;font-size:2.9cqw;line-height:1.15;white-space:nowrap}
+.bc-seal{width:9.5cqw;height:9.5cqw;border-radius:50%;display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:3.6cqw;flex:none;
+ background:radial-gradient(circle at 32% 28%,#f6e27a,#d4af37 55%,#8a6410);color:#1a1205;border:2px dashed rgba(26,18,5,.55);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.bc-qr{width:10.5cqw;height:10.5cqw;overflow:hidden;background:#fff;border-radius:8px;padding:1cqw;display:grid;place-items:center;flex:none}
+.bc-qr img,.bc-qr canvas{width:100%!important;height:100%!important;display:block}
+.bc-qr span{font-size:1.35cqw;color:#333;font-weight:700;text-align:center;line-height:1.3;word-break:break-all;overflow:hidden}
+.cert-details{margin-top:16px;padding:20px 24px;border-radius:18px;background:var(--card);border:1px solid var(--card-brd)}
+.cert-details dl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px}
+.cert-details dt{font-size:.74rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--cyan)}
+.cert-details dd{font-weight:700;word-break:break-word}
+.cert-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+@media(max-width:1020px){.expertise-grid{grid-template-columns:repeat(2,1fr)}.demo-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:861px) and (max-width:1020px){.expertise-grid{grid-template-columns:repeat(3,1fr)}.demo-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){
+ .expertise-grid{grid-template-columns:1fr}.flip{height:200px}
+ .demo-grid{grid-template-columns:1fr;gap:18px}
+ .cw1{width:42px;height:42px;left:0;top:3%}.cw2{display:none}
+ .hero-roles{justify-content:center}.hero-roles i{display:none}
+ .cert-details dl{grid-template-columns:1fr}
+ .cert-stage{padding:10px}
+ .big-cert{width:94vw}
+}
+@media(pointer:coarse){.cert-modal{background:rgba(3,5,14,.94)}}
+body:not(.bn) .lang-bn-only{display:none!important}
+body.bn .lang-en-only{display:none!important}
+body.bn .mc-name,body.bn .mc-title,body.bn .demo-meta b,body.bn .bc-sig{font-family:'Hind Siliguri','Sora',sans-serif}
+body.bn .bc-sig{font-style:italic}
+@media(prefers-reduced-motion:reduce){
+ .cube,.cw1,.cw2{animation:none!important}
+ .flip-inner{transition:none}
+ .name-line .ltr:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -1016,6 +1219,11 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
  <symbol id="i-dribbble" viewBox="0 0 24 24" fill="none" stroke="#ea4c89" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M5.2 6.8c4.6 4.4 9.8 6.4 15.6 5.4M19.6 5.6c-3.4 5.8-8.6 9.4-15.4 10.6M8.6 3.6c3.8 3.6 6.2 8.4 7 14.6"/></symbol>
  <symbol id="i-pph" viewBox="0 0 60 24"><text x="30" y="15.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.3" font-weight="800" fill="#232323">people<tspan fill="#ff7300">per</tspan>hour</text></symbol>
  <symbol id="i-guru" viewBox="0 0 60 24"><text x="30" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14.5" font-weight="800" fill="#1b6ac9" letter-spacing="-.4">guru</text></symbol>
+ <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+ <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3zM19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5z"/></symbol>
+ <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9c0 2-1.6 3-3.5 3H15a2.5 2.5 0 0 0-1.8 4c.5.6.3 2-1.2 2z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.1" fill="currentColor"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.6 14-2 7 5.4-3 5.4 3-2-7M9.6 9l1.8 1.8L15 7.2"/></symbol>
 </svg>
 <canvas id="bg3d" aria-hidden="true"></canvas>
@@ -1027,7 +1235,7 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
   <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER logo — AS monogram"></a>
   <nav class="links" id="navLinks" aria-label="Main navigation">
    <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-   <a href="#projects">Projects</a><a href="#accounts">Accounts</a><a href="#services">Services</a>
+   <a href="#projects">Projects</a><a href="#accounts">Accounts</a><a href="#certificates" class="nav-wide">Certificates</a><a href="#services">Services</a>
    <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav-actions">
@@ -1053,6 +1261,7 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
     <span class="name-line surname" aria-hidden="true"><span class="ltr" style="--i:6">S</span><span class="ltr" style="--i:7">i</span><span class="ltr" style="--i:8">k</span><span class="ltr" style="--i:9">d</span><span class="ltr" style="--i:10">e</span><span class="ltr" style="--i:11">r</span></span>
    </h1>
    <div class="typing rise" style="--d:1s"><span id="typed" class="grad"></span><span class="cursor"></span></div>
+   <div class="hero-roles rise" style="--d:1.1s"><span>Professional Web Developer</span><i aria-hidden="true">|</i><span>App Developer</span><i aria-hidden="true">|</i><span>Logo Designer</span></div>
    <p class="intro rise" style="--d:1.08s">Professional designer &amp; developer for logo, website and app. I build fast, elegant e-commerce stores, booking platforms, marketplaces and business sites from Kalia, Narail, Bangladesh, for clients anywhere in the world.</p>
    <div class="hero-cta rise" style="--d:1.18s">
     <a class="btn btn-grad" href="#projects">View My Work →</a>
@@ -1077,6 +1286,8 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
   </div>
   <div class="portrait-zone">
    <div class="cone"></div><div class="spot"></div><div class="ring"></div><div class="ring r2"></div><div class="beam"></div>
+   <div class="cube-wrap cw1" aria-hidden="true"><div class="cube"><i>&lt;/&gt;</i><i>{ }</i><i>AS</i><i>UI</i><i>★</i><i>3D</i></div></div>
+   <div class="cube-wrap cw2" aria-hidden="true"><div class="cube"><i>JS</i><i>CSS</i><i>APP</i><i>LOGO</i><i>✦</i><i>AS</i></div></div>
    <div class="chip-float cf1" style="--d:1.25s"><i></i>Logo Design</div>
    <div class="chip-float cf2" style="--d:1.45s"><i></i>E-commerce Stores</div>
    <div class="chip-float cf3" style="--d:1.65s"><i></i>Website &amp; App</div>
@@ -1131,15 +1342,15 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
  <!-- PROFESSIONAL PROFILE -->
  <section id="profile">
   <span class="kicker">Professional Profile</span>
-  <h2 class="sec"><span data-keep>ALAMIN SIKDER</span> <span class="grad" data-keep>আলামিন সিকদার</span></h2>
+  <h2 class="sec"><span class="lang-en-only" data-keep>ALAMIN SIKDER</span><span class="grad lang-bn-only" data-keep>আলামিন সিকদার</span></h2>
   <p class="lead">Professional Designer &amp; Developer from Chachuri Bazar, Kalia, Narail, Bangladesh — designing logos, websites and apps, learning freelancing, and studying in the Fazil (degree) second year.</p>
   <div class="profile-grid">
    <div class="card profile-card tilt reveal">
     <div class="p-photo">
-     <img src="assets/profile.jpg" alt="Portrait of Alamin Sikder (আলামিন সিকদার), professional designer and developer from Kalia, Narail, Bangladesh" loading="lazy" decoding="async">
+     <img src="assets/profile.jpg" alt="Portrait of Alamin Sikder, professional designer and developer from Kalia, Narail, Bangladesh" loading="lazy" decoding="async">
      <div class="p-name">
-      <div class="en" data-keep>ALAMIN SIKDER</div>
-      <div class="bn-name" data-keep>আলামিন সিকদার</div>
+      <div class="en lang-en-only" data-keep>ALAMIN SIKDER</div>
+      <div class="bn-name lang-bn-only" data-keep>আলামিন সিকদার</div>
      </div>
     </div>
     <div class="p-meta">
@@ -1150,9 +1361,9 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
    </div>
    <div class="card profile-facts reveal">
     <dl>
-     <div class="p-row"><dt>Full Name</dt><dd><span data-keep>ALAMIN SIKDER</span> · <span data-keep>আলামিন সিকদার</span></dd></div>
+     <div class="p-row"><dt>Full Name</dt><dd><span class="lang-en-only" data-keep>ALAMIN SIKDER</span><span class="lang-bn-only" data-keep>আলামিন সিকদার</span></dd></div>
      <div class="p-row"><dt>Professional Identity</dt><dd>Professional Designer &amp; Developer — Logo, Website, App</dd></div>
-     <div class="p-row"><dt>Public Identity</dt><dd>Student &amp; Politician · <span data-keep>ছাত্র ও রাজনীতিবিদ</span></dd></div>
+     <div class="p-row"><dt>Public Identity</dt><dd><span class="lang-en-only">Student &amp; Politician</span><span class="lang-bn-only" data-keep>ছাত্র ও রাজনীতিবিদ</span></dd></div>
      <div class="p-row"><dt>Home</dt><dd>Chachuri Bazar, Kalia, Narail, Bangladesh</dd></div>
      <div class="p-row"><dt>Education</dt><dd>Fazil (Degree), Second Year — Academic Year 2026</dd></div>
      <div class="p-row"><dt>Institution</dt><dd>Jamira Bazar Piprail Siddiqia Fazil Degree Madrasa, Jamira Bazar, Fultala, Khulna</dd></div>
@@ -1176,7 +1387,7 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
  <section id="gallery">
   <span class="kicker">Gallery</span>
   <h2 class="sec">Alamin Sikder <span class="grad">in frame</span></h2>
-  <p class="lead">আলামিন সিকদার — freelancer and web developer from Kalia, Narail, Bangladesh.</p>
+  <p class="lead">Alamin Sikder — freelancer and web developer from Kalia, Narail, Bangladesh.</p>
   <div class="gallery">
    <figure class="g-slot tilt reveal" data-photo-slot="1">
     <img src="assets/gallery-chair.jpg" alt="Alamin Sikder sitting in a white hanging chair in the evening" loading="lazy" decoding="async">
@@ -1202,6 +1413,10 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
   <span class="kicker">My Skills</span>
   <h2 class="sec">Tools I use to build <span class="grad">great products</span></h2>
   <p class="lead">A focused toolkit spanning frontend, backend and workflow — refined over every project I ship.</p>
+  <h3 class="subhead">Areas of Expertise</h3>
+  <p class="subhint">Tap any card to flip it and see what is included.</p>
+  <div class="expertise-grid" id="expertiseGrid" data-keep></div>
+  <h3 class="subhead">Tools &amp; Technologies</h3>
   <div class="grid skills" id="skillGrid"></div>
  </section>
 
@@ -1244,9 +1459,25 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
  <!-- CERTIFICATES -->
  <section id="certificates">
   <span class="kicker">Certificates</span>
-  <h2 class="sec">Certified <span class="grad">skills &amp; learning</span></h2>
-  <p class="lead">Courses Alamin Sikder has completed and passed, with scores where the platform issued them.</p>
+  <h2 class="sec">CERTIFICATIONS &amp; <span class="grad">PROFESSIONAL ACHIEVEMENTS</span></h2>
+  <p class="lead">Real, verifiable certificates first — then a clearly labeled portfolio certificate gallery covering every field Alamin Sikder works and learns in.</p>
+  <h3 class="subhead">Verified Certificates</h3>
+  <p class="subhint">Courses Alamin Sikder has completed and passed, with scores where the platform issued them. Tap any certificate for a full-screen preview, zoom and PDF download.</p>
   <div class="certs" id="certGrid"></div>
+  <h3 class="subhead">Learning &amp; Achievement Certificate Gallery</h3>
+  <div class="honesty">
+   <b>Honest labeling:</b> <span>every design below is a “Self-Issued Learning &amp; Achievement Certificate” — a “Portfolio Demonstration Certificate” created for this portfolio.</span>
+   <p>They are not issued, accredited or verified by any university, institution or training provider, and they do not claim a completed course or passed examination. Each one records a learning focus and project practice, carries a portfolio record ID, and can be replaced with a genuine certificate later.</p>
+  </div>
+  <div data-keep>
+   <div class="cert-tools">
+    <label class="cert-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="certSearch" type="search" placeholder="Search certificates…" aria-label="Search certificates"></label>
+    <span class="cert-count" id="certCount" role="status"></span>
+   </div>
+   <div class="filters" id="certFilters" style="margin-top:18px"></div>
+   <div class="demo-grid" id="demoCertGrid"></div>
+   <p class="cert-empty" id="certEmpty"></p>
+  </div>
  </section>
 
  <!-- SERVICES -->
@@ -1450,6 +1681,22 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
  </div>
 </div>
 
+<!-- CERTIFICATE LIGHTBOX -->
+<div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate preview" data-keep>
+ <div class="cert-shell">
+  <div class="cert-bar">
+   <h3 id="certModalTitle"></h3>
+   <button class="cert-tool" id="certZoomOut" aria-label="Zoom out">−</button>
+   <button class="cert-tool" id="certZoomReset" aria-label="Reset zoom">100%</button>
+   <button class="cert-tool" id="certZoomIn" aria-label="Zoom in">+</button>
+   <button class="cert-tool" id="certClose">Close ✕</button>
+  </div>
+  <div class="cert-stage" id="certStage"><div class="zoom-wrap" id="certZoomWrap"></div></div>
+  <div class="cert-details" id="certDetails"></div>
+  <div class="cert-actions" id="certActions"></div>
+ </div>
+</div>
+
 <!-- RESUME MODAL -->
 <div class="modal" id="resumeModal" role="dialog" aria-label="Alamin Sikder resume">
  <div style="max-width:780px;width:100%">
@@ -1477,7 +1724,7 @@ body.bn .foot h3{font-family:'Hind Siliguri','Sora',sans-serif}
      <li><b>onexaonline</b> — digital services platform with step-by-step service wizard.</li>
      <li><b>Open Bangladesh</b> — open-world game website covering all 64 districts.</li>
      <li><b>Bangladesh Bus Simulator 3D</b> — playable 3D driving game in the browser.</li>
-     <li><b>বিদেশী শাড়ি</b> — Bengali e-commerce store with cash-on-delivery ordering.</li>
+     <li><b>Bideshi Saree</b> — Bengali e-commerce store with cash-on-delivery ordering.</li>
     </ul>
     <h3>Education</h3>
     <ul>
@@ -1535,14 +1782,14 @@ var SKILLS=[
  ["WordPress","Shops, sites, maintenance","শপ, সাইট ও রক্ষণাবেক্ষণ","#21759b","W"]
 ];
 var PROJECTS=[
- {t:"MOBILE GADGET",d:"Smartphone e-commerce store with 12/24/36-month installment plans, order vouchers and a complete order management dashboard.",db:"স্মার্টফোন ই-কমার্স স্টোর — ১২/২৪/৩৬ মাসের কিস্তির সুবিধা, অর্ডার ভাউচার ও সম্পূর্ণ অর্ডার ম্যানেজমেন্ট ড্যাশবোর্ড।",tags:["E-commerce","Installments","Dashboard"],tagsb:["ই-কমার্স","কিস্তি","ড্যাশবোর্ড"],cat:"web full",img:"assets/project-mobile-gadget.jpg"},
- {t:"JATRASETU",d:"Bus, hotel and ship ticket booking platform with accounts, search and a premium navy interface in Bengali and English.",db:"বাস, হোটেল ও জাহাজের টিকিট বুকিং প্ল্যাটফর্ম — অ্যাকাউন্ট, সার্চ ও বাংলা-ইংরেজি প্রিমিয়াম নেভি ইন্টারফেসসহ।",tags:["Booking","Accounts","Bilingual"],tagsb:["বুকিং","অ্যাকাউন্ট","দ্বিভাষিক"],cat:"web full react",img:"assets/project-jatrasetu.jpg"},
- {t:"NARIPACK",d:"Pen-packaging business website with worker job cards, a parcel system, QR labels and delivery tracking.",db:"কলম প্যাকেজিং ব্যবসার ওয়েবসাইট — কর্মীদের জব কার্ড, পার্সেল সিস্টেম, QR লেবেল ও ডেলিভারি ট্র্যাকিংসহ।",tags:["Business","Parcel System","QR"],tagsb:["ব্যবসা","পার্সেল সিস্টেম","QR"],cat:"web full",img:"assets/project-naripack.jpg"},
- {t:"ONVEXA",d:"Multi-seller online marketplace with seller onboarding, commission system and secure checkout flow.",db:"মাল্টি-সেলার অনলাইন মার্কেটপ্লেস — সেলার অনবোর্ডিং, কমিশন সিস্টেম ও নিরাপদ চেকআউটসহ।",tags:["Marketplace","Sellers","Checkout"],tagsb:["মার্কেটপ্লেস","সেলার","চেকআউট"],cat:"web full react",img:"assets/project-onvexa.jpg"},
- {t:"onexaonline",d:"Digital services platform — photo/PDF tools, CV help and application guidance through a six-step service wizard.",db:"ডিজিটাল সার্ভিস প্ল্যাটফর্ম — ছবি/PDF টুলস, সিভি সহায়তা ও ছয় ধাপের সার্ভিস উইজার্ডে আবেদনের গাইড।",tags:["Services","Wizard UI","Tools"],tagsb:["সার্ভিস","উইজার্ড UI","টুলস"],cat:"web uiux",img:"assets/project-onexaonline.jpg"},
- {t:"Open Bangladesh",d:"Open-world game website covering all 8 divisions and 64 districts, with a playable browser driving game and trailer.",db:"ওপেন-ওয়ার্ল্ড গেম ওয়েবসাইট — ৮টি বিভাগ ও ৬৪টি জেলাসহ, ব্রাউজারে খেলার ড্রাইভিং গেম ও ট্রেলার।",tags:["Game Site","3D","Map"],tagsb:["গেম সাইট","3D","ম্যাপ"],cat:"web uiux react",img:"assets/project-open-bangladesh.jpg"},
- {t:"Bangladesh Bus Simulator 3D",d:"A playable 3D bus-driving game in the browser — routes, traffic, earnings and a bus garage.",db:"ব্রাউজারে খেলার 3D বাস ড্রাইভিং গেম — রুট, ট্রাফিক, আয় ও বাস গ্যারেজসহ।",tags:["3D Game","WebGL","Simulation"],tagsb:["3D গেম","WebGL","সিমুলেশন"],cat:"web uiux",img:"assets/project-bus-simulator.jpg"},
- {t:"বিদেশী শাড়ি",d:"Bengali saree e-commerce store with cash-on-delivery ordering and WhatsApp checkout.",db:"বাংলা শাড়ির ই-কমার্স স্টোর — ক্যাশ অন ডেলিভারি অর্ডার ও WhatsApp চেকআউটসহ।",tags:["E-commerce","COD","Bengali"],tagsb:["ই-কমার্স","COD","বাংলা"],cat:"web uiux",img:""}
+ {t:"MOBILE GADGET",tbn:"মোবাইল গ্যাজেট",d:"Smartphone e-commerce store with 12/24/36-month installment plans, order vouchers and a complete order management dashboard.",db:"স্মার্টফোন ই-কমার্স স্টোর — ১২/২৪/৩৬ মাসের কিস্তির সুবিধা, অর্ডার ভাউচার ও সম্পূর্ণ অর্ডার ম্যানেজমেন্ট ড্যাশবোর্ড।",tags:["E-commerce","Installments","Dashboard"],tagsb:["ই-কমার্স","কিস্তি","ড্যাশবোর্ড"],cat:"web full",img:"assets/project-mobile-gadget.jpg"},
+ {t:"JATRASETU",tbn:"যাত্রাসেতু",d:"Bus, hotel and ship ticket booking platform with accounts, search and a premium navy interface in Bengali and English.",db:"বাস, হোটেল ও জাহাজের টিকিট বুকিং প্ল্যাটফর্ম — অ্যাকাউন্ট, সার্চ ও বাংলা-ইংরেজি প্রিমিয়াম নেভি ইন্টারফেসসহ।",tags:["Booking","Accounts","Bilingual"],tagsb:["বুকিং","অ্যাকাউন্ট","দ্বিভাষিক"],cat:"web full react",img:"assets/project-jatrasetu.jpg"},
+ {t:"NARIPACK",tbn:"নারিপ্যাক",d:"Pen-packaging business website with worker job cards, a parcel system, QR labels and delivery tracking.",db:"কলম প্যাকেজিং ব্যবসার ওয়েবসাইট — কর্মীদের জব কার্ড, পার্সেল সিস্টেম, QR লেবেল ও ডেলিভারি ট্র্যাকিংসহ।",tags:["Business","Parcel System","QR"],tagsb:["ব্যবসা","পার্সেল সিস্টেম","QR"],cat:"web full",img:"assets/project-naripack.jpg"},
+ {t:"ONVEXA",tbn:"অনভেক্সা",d:"Multi-seller online marketplace with seller onboarding, commission system and secure checkout flow.",db:"মাল্টি-সেলার অনলাইন মার্কেটপ্লেস — সেলার অনবোর্ডিং, কমিশন সিস্টেম ও নিরাপদ চেকআউটসহ।",tags:["Marketplace","Sellers","Checkout"],tagsb:["মার্কেটপ্লেস","সেলার","চেকআউট"],cat:"web full react",img:"assets/project-onvexa.jpg"},
+ {t:"onexaonline",tbn:"ওয়ানেক্সা অনলাইন",d:"Digital services platform — photo/PDF tools, CV help and application guidance through a six-step service wizard.",db:"ডিজিটাল সার্ভিস প্ল্যাটফর্ম — ছবি/PDF টুলস, সিভি সহায়তা ও ছয় ধাপের সার্ভিস উইজার্ডে আবেদনের গাইড।",tags:["Services","Wizard UI","Tools"],tagsb:["সার্ভিস","উইজার্ড UI","টুলস"],cat:"web uiux",img:"assets/project-onexaonline.jpg"},
+ {t:"Open Bangladesh",tbn:"ওপেন বাংলাদেশ",d:"Open-world game website covering all 8 divisions and 64 districts, with a playable browser driving game and trailer.",db:"ওপেন-ওয়ার্ল্ড গেম ওয়েবসাইট — ৮টি বিভাগ ও ৬৪টি জেলাসহ, ব্রাউজারে খেলার ড্রাইভিং গেম ও ট্রেলার।",tags:["Game Site","3D","Map"],tagsb:["গেম সাইট","3D","ম্যাপ"],cat:"web uiux react",img:"assets/project-open-bangladesh.jpg"},
+ {t:"Bangladesh Bus Simulator 3D",tbn:"বাংলাদেশ বাস সিমুলেটর 3D",d:"A playable 3D bus-driving game in the browser — routes, traffic, earnings and a bus garage.",db:"ব্রাউজারে খেলার 3D বাস ড্রাইভিং গেম — রুট, ট্রাফিক, আয় ও বাস গ্যারেজসহ।",tags:["3D Game","WebGL","Simulation"],tagsb:["3D গেম","WebGL","সিমুলেশন"],cat:"web uiux",img:"assets/project-bus-simulator.jpg"},
+ {t:"বিদেশী শাড়ি",tb:"Bideshi Saree",d:"Bengali saree e-commerce store with cash-on-delivery ordering and WhatsApp checkout.",db:"বাংলা শাড়ির ই-কমার্স স্টোর — ক্যাশ অন ডেলিভারি অর্ডার ও WhatsApp চেকআউটসহ।",tags:["E-commerce","COD","Bengali"],tagsb:["ই-কমার্স","COD","বাংলা"],cat:"web uiux",img:""}
 ];
 
 var PROJECT_FEATURES={
@@ -1588,7 +1835,7 @@ var CERTS=[
 var ACCOUNT_GROUPS=[
  {en:"Freelance Platforms",bn:"ফ্রিল্যান্স প্ল্যাটফর্ম",items:[
   {n:"Fiverr",h:"@alaminsikder07",u:"https://www.fiverr.com/alaminsikder07",c:"#1dbf73",i:"i-fiverr",b:"b-fiverr wide"},
-  {n:"Upwork",h:"Web Developer · $10/hr",u:"https://www.upwork.com/freelancers/~01b2efb814c3aaca5e",c:"#14a800",i:"i-upwork",b:"b-upwork wide"},
+  {n:"Upwork",h:"Web Developer · $10/hr",hbn:"ওয়েব ডেভেলপার · $১০/ঘণ্টা",u:"https://www.upwork.com/freelancers/~01b2efb814c3aaca5e",c:"#14a800",i:"i-upwork",b:"b-upwork wide"},
   {n:"Freelancer.com",h:"@alaminsikderweb",u:"https://www.freelancer.com/u/alaminsikderweb",c:"#29b2fe",i:"i-freelancer",b:"b-freelancer"},
   {n:"Contra",h:"alamin_sikder",u:"https://contra.com/alamin_sikder_ysj3ucl2/about",c:"#a3a3a3",i:"i-contra",b:"b-contra wide"}
  ]},
@@ -1619,7 +1866,8 @@ function renderSocialIcons(){
  var seen={},list=allAccounts().filter(function(s){if(HERO_ICONS.indexOf(s.n)<0||seen[s.n])return false;seen[s.n]=1;return true});
  $$("[data-socials]").forEach(function(box){
   box.innerHTML=list.map(function(s){
-   return '<a class="soc-tile '+s.b+'" style="--brand:'+s.c+'" href="'+s.u+'" target="_blank" rel="noopener noreferrer" title="Alamin Sikder on '+s.n+'" aria-label="Alamin Sikder on '+s.n+'"><svg aria-hidden="true"><use href="#'+s.i+'"/></svg></a>';
+   var lbl=LANG==="bn"?("আলামিন সিকদার — "+s.n):("Alamin Sikder on "+s.n);
+   return '<a class="soc-tile '+s.b+'" style="--brand:'+s.c+'" href="'+s.u+'" target="_blank" rel="noopener noreferrer" title="'+lbl+'" aria-label="'+lbl+'"><svg aria-hidden="true"><use href="#'+s.i+'"/></svg></a>';
   }).join("");
  });
 }
@@ -1628,7 +1876,7 @@ function renderAccounts(){
   return '<div class="acct-group reveal in"><h3>'+(LANG==="bn"?g.bn:g.en)+'</h3><div class="acct-grid">'+
    g.items.map(function(s){
     var ext=s.u.indexOf("mailto:")===0?"":' target="_blank" rel="noopener noreferrer"';
-    return '<a class="soc-card" style="--brand:'+s.c+'" href="'+s.u+'"'+ext+' aria-label="Alamin Sikder on '+s.n+'">'+tileHTML(s)+'<span><b>'+s.n+'</b><small data-keep>'+(LANG==='bn'&&s.hbn?s.hbn:s.h)+'</small></span><span class="arr">↗</span></a>';
+    return '<a class="soc-card" style="--brand:'+s.c+'" href="'+s.u+'"'+ext+' aria-label="'+(LANG==="bn"?("আলামিন সিকদার — "+s.n):("Alamin Sikder on "+s.n))+'">'+tileHTML(s)+'<span><b>'+s.n+'</b><small data-keep>'+(LANG==='bn'&&s.hbn?s.hbn:s.h)+'</small></span><span class="arr">↗</span></a>';
    }).join("")+'</div></div>';
  }).join("");
 }
@@ -1643,8 +1891,8 @@ function renderDynamic(first){
  $("#resumeSkills").innerHTML=SKILLS.map(function(s){return "<p>• "+s[0]+"</p>"}).join("");
  $("#projectGrid").innerHTML=PROJECTS.map(function(p){
   return '<article class="card proj tilt'+rv+'" data-cat="'+p.cat+'">'+
-   (p.img?'<div class="thumb"><img src="'+p.img+'" alt="'+p.t+' website screenshot" loading="lazy" decoding="async"></div>':'')+
-   '<div class="proj-body"><h3>'+p.t+'</h3><p>'+(bn?p.db:p.d)+'</p><div class="tags">'+(bn?p.tagsb:p.tags).map(function(t){return "<span>"+t+"</span>"}).join("")+'</div>'+
+   (p.img?'<div class="thumb"><img src="'+p.img+'" alt="'+(bn?(p.tbn||p.t):(p.tb||p.t))+(bn?" ওয়েবসাইট স্ক্রিনশট":" website screenshot")+'" loading="lazy" decoding="async"></div>':'')+
+   '<div class="proj-body"><h3>'+(bn?(p.tbn||p.t):(p.tb||p.t))+'</h3><p>'+(bn?p.db:p.d)+'</p><div class="tags">'+(bn?p.tagsb:p.tags).map(function(t){return "<span>"+t+"</span>"}).join("")+'</div>'+
    '<div class="proj-links"><a href="#" data-proj="'+PROJECTS.indexOf(p)+'">'+(bn?"বিস্তারিত দেখুন →":"View Details →")+'</a><a href="#contact">'+(bn?"এমনই বানান →":"Build Similar →")+'</a><a href="https://github.com/alaminsikder2007" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>';
  }).join("");
  $("#serviceGrid").innerHTML=SERVICES.map(function(s){
@@ -1657,11 +1905,13 @@ function renderDynamic(first){
    (bn?p.itemsb:p.items).map(function(i){return "<li>"+i+"</li>"}).join("")+'</ul>'+
    '<a class="btn '+(p.pop?"btn-grad":"btn-ghost")+'" href="https://wa.me/8801930604180?text='+encodeURIComponent("Hello Alamin Sikder! I'm interested in your "+p.n+" package ($"+p.p+"). Please tell me more.")+'" target="_blank" rel="noopener noreferrer">'+(bn?name+" বেছে নিন":"Choose "+name)+'</a></div>';
  }).join("");
- $("#certGrid").innerHTML=CERTS.map(function(c){
-  return '<div class="card cert tilt'+rv+'"><a href="'+c[3]+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[0]+' certificate of Alamin Sikder"><img src="'+c[3]+'" alt="'+c[0]+' certificate of Alamin Sikder" loading="lazy" decoding="async"></a><div class="cert-body"><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(c[2]?'<span class="score">'+(bn?"স্কোর ":"Score ")+num(c[2])+'</span>':"")+'<p class="cert-cred">'+(bn?"ক্রেডেনশিয়াল আইডি: ":"Credential ID: ")+'<b data-keep>'+c[4]+'</b><br>'+(bn?c[6]:c[5])+'</p></div></div>';
+ $("#certGrid").innerHTML=CERTS.map(function(c,i){
+  return '<div class="card cert tilt'+rv+'"><button type="button" class="cert-open" data-verified="'+i+'" aria-label="'+(bn?(typeof CERT_TITLES_BN!=="undefined"?CERT_TITLES_BN[i]:c[0]):c[0])+(bn?" সার্টিফিকেট — আলামিন সিকদার, ফুল-স্ক্রিন প্রিভিউ খুলুন":" certificate of Alamin Sikder — open full-screen preview")+'"><span class="verified-badge">'+(bn?"✓ যাচাইকৃত":"✓ Verified")+'</span><img src="'+c[3]+'" alt="'+(bn?(typeof CERT_TITLES_BN!=="undefined"?CERT_TITLES_BN[i]:c[0])+" সার্টিফিকেট — আলামিন সিকদার":c[0]+" certificate of Alamin Sikder")+'" loading="lazy" decoding="async"></button><div class="cert-body"><h3>'+(bn?(typeof CERT_TITLES_BN!=="undefined"?CERT_TITLES_BN[i]:c[0]):c[0])+'</h3><p>'+c[1]+'</p>'+(c[2]?'<span class="score">'+(bn?"স্কোর ":"Score ")+num(c[2])+'</span>':"")+'<p class="cert-cred">'+(bn?"ক্রেডেনশিয়াল আইডি: ":"Credential ID: ")+'<b data-keep>'+c[4]+'</b><br>'+(bn?c[6]:c[5])+'</p><span class="cert-view">'+(bn?"সার্টিফিকেট দেখুন →":"View Certificate →")+'</span></div></div>';
  }).join("");
  renderAccounts();
  renderSocialIcons();
+ if(window.__renderExpertise)window.__renderExpertise();
+ if(window.__renderDemoCerts)window.__renderDemoCerts();
  if(window.__bindTilt)window.__bindTilt();
 }
 
@@ -1815,7 +2065,38 @@ var BN={
 "Logo design, website design & development, app design & development — HTML, CSS, JavaScript, React, Next.js.":"লোগো ডিজাইন, ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট, অ্যাপ ডিজাইন ও ডেভেলপমেন্ট — HTML, CSS, JavaScript, React, Next.js।",
 "HTML/CSS Fundamentals (100%) · IELTS Academic Readiness (95% With Distinction) · Financial Modeling & Valuation · AI Essentials 2026.":"HTML/CSS Fundamentals (১০০%) · IELTS Academic Readiness (৯৫%, With Distinction) · Financial Modeling & Valuation · AI Essentials ২০২৬।","Portfolio":"পোর্টফোলিও","Home":"হোম",
 "Student & Politician ·":"ছাত্র ও রাজনীতিবিদ ·","Student & Politician":"ছাত্র ও রাজনীতিবিদ",
-"ALAMIN SIKDER logo — AS monogram":"আলামিন সিকদারের লোগো — AS মনোগ্রাম"
+"ALAMIN SIKDER logo — AS monogram":"আলামিন সিকদারের লোগো — AS মনোগ্রাম",
+"Alamin Sikder — freelancer and web developer from Kalia, Narail, Bangladesh.":"আলামিন সিকদার — কালিয়া, নড়াইল, বাংলাদেশের ফ্রিল্যান্সার ও ওয়েব ডেভেলপার।",
+"Bideshi Saree":"বিদেশী শাড়ি","UI/UX":"ইউআই/ইউএক্স","MOBILE GADGET":"মোবাইল গ্যাজেট","JATRASETU":"যাত্রাসেতু",
+"NARIPACK":"নারিপ্যাক","ONVEXA":"অনভেক্সা","onexaonline":"ওয়ানেক্সা অনলাইন","Open Bangladesh":"ওপেন বাংলাদেশ",
+"Bangladesh Bus Simulator 3D":"বাংলাদেশ বাস সিমুলেটর 3D","Leave this field empty":"এই ঘরটি খালি রাখুন",
+"HTML/CSS Fundamentals":"HTML/CSS ফান্ডামেন্টালস","IELTS Academic Readiness":"IELTS একাডেমিক রেডিনেস",
+"Financial Modeling & Valuation":"ফাইন্যান্সিয়াল মডেলিং ও ভ্যালুয়েশন","AI Essentials":"AI এসেনশিয়ালস",
+"— Science of Apps (100%) ·":"— Science of Apps (১০০%) ·","— Science of Apps (95%) ·":"— Science of Apps (৯৫%) ·",
+"— FreeAcademy.ai ·":"— FreeAcademy.ai ·","· WhatsApp +880 1930-604180":"· WhatsApp +৮৮০ ১৯৩০-৬০৪১৮০",
+"Live Bangladesh time":"বাংলাদেশের লাইভ সময়","Visitor counter":"ভিজিটর কাউন্টার","Project details":"প্রজেক্টের বিস্তারিত",
+"Alamin Sikder resume":"আলামিন সিকদারের রেজুমে","Search certificates":"সার্টিফিকেট খুঁজুন","Certificate preview":"সার্টিফিকেট প্রিভিউ","Zoom in":"জুম বাড়ান","Zoom out":"জুম কমান","Reset zoom":"জুম রিসেট","Search certificates…":"সার্টিফিকেট খুঁজুন…",
+"Alamin Sikder":"আলামিন সিকদার",
+"Alamin Sikder in a black hoodie standing with arms crossed, professional designer and developer from Kalia, Narail, Bangladesh":"কালো হুডি পরে হাত ভাঁজ করে দাঁড়িয়ে আলামিন সিকদার, কালিয়া, নড়াইল, বাংলাদেশের প্রফেশনাল ডিজাইনার ও ডেভেলপার",
+"Alamin Sikder in a navy shawl standing in a foggy green field in Narail, Bangladesh":"নড়াইলের কুয়াশাচ্ছন্ন সবুজ মাঠে নেভি শাল পরে দাঁড়িয়ে আলামিন সিকদার",
+"Portrait of Alamin Sikder, professional designer and developer from Kalia, Narail, Bangladesh":"আলামিন সিকদারের প্রতিকৃতি, কালিয়া, নড়াইল, বাংলাদেশের প্রফেশনাল ডিজাইনার ও ডেভেলপার",
+"Alamin Sikder sitting in a white hanging chair in the evening":"সন্ধ্যায় সাদা ঝুলন্ত চেয়ারে বসে আলামিন সিকদার",
+"Alamin Sikder standing on a railway track with a train behind him":"পেছনে ট্রেন নিয়ে রেললাইনে দাঁড়িয়ে আলামিন সিকদার",
+"Alamin Sikder sitting on a chair beside a white car":"সাদা গাড়ির পাশে চেয়ারে বসে আলামিন সিকদার",
+"Alamin Sikder holding a camera outdoors":"বাইরে ক্যামেরা হাতে আলামিন সিকদার",
+"Islami Bank Bangladesh Limited":"ইসলামী ব্যাংক বাংলাদেশ লিমিটেড",
+"Rocket — Dutch-Bangla Bank mobile banking":"রকেট — ডাচ-বাংলা ব্যাংকের মোবাইল ব্যাংকিং",
+"Professional Web Developer":"প্রফেশনাল ওয়েব ডেভেলপার","App Developer":"অ্যাপ ডেভেলপার","Logo Designer":"লোগো ডিজাইনার",
+"Areas of Expertise":"দক্ষতার ক্ষেত্র","Tools & Technologies":"টুল ও প্রযুক্তি",
+"Tap any card to flip it and see what is included.":"কী কী অন্তর্ভুক্ত তা দেখতে যেকোনো কার্ডে চাপ দিয়ে উল্টে দেখুন।",
+"CERTIFICATIONS &":"সার্টিফিকেশন ও","PROFESSIONAL ACHIEVEMENTS":"পেশাদার অর্জন",
+"Real, verifiable certificates first — then a clearly labeled portfolio certificate gallery covering every field Alamin Sikder works and learns in.":"প্রথমে আসল, যাচাইযোগ্য সার্টিফিকেট — তারপর আলামিন সিকদারের কাজ ও শেখার প্রতিটি ক্ষেত্র নিয়ে স্পষ্টভাবে লেবেল করা পোর্টফোলিও সার্টিফিকেট গ্যালারি।",
+"Verified Certificates":"যাচাইকৃত সার্টিফিকেট",
+"Courses Alamin Sikder has completed and passed, with scores where the platform issued them. Tap any certificate for a full-screen preview, zoom and PDF download.":"আলামিন সিকদারের সম্পন্ন ও উত্তীর্ণ কোর্সসমূহ, প্ল্যাটফর্ম স্কোর দিলে তা-সহ। ফুল-স্ক্রিন প্রিভিউ, জুম ও PDF ডাউনলোডের জন্য যেকোনো সার্টিফিকেটে চাপ দিন।",
+"Learning & Achievement Certificate Gallery":"শিক্ষা ও অর্জন সার্টিফিকেট গ্যালারি",
+"Honest labeling:":"সৎ লেবেলিং:",
+"every design below is a “Self-Issued Learning & Achievement Certificate” — a “Portfolio Demonstration Certificate” created for this portfolio.":"নিচের প্রতিটি ডিজাইন একটি “Self-Issued Learning & Achievement Certificate” — এই পোর্টফোলিওর জন্য তৈরি “Portfolio Demonstration Certificate”।",
+"They are not issued, accredited or verified by any university, institution or training provider, and they do not claim a completed course or passed examination. Each one records a learning focus and project practice, carries a portfolio record ID, and can be replaced with a genuine certificate later.":"এগুলো কোনো বিশ্ববিদ্যালয়, প্রতিষ্ঠান বা প্রশিক্ষণ প্রদানকারীর দ্বারা ইস্যু, স্বীকৃত বা যাচাইকৃত নয়, এবং সম্পন্ন কোর্স বা উত্তীর্ণ পরীক্ষার দাবি করে না। প্রতিটি একটি শিক্ষার ক্ষেত্র ও প্রজেক্ট অনুশীলনের রেকর্ড, পোর্টফোলিও রেকর্ড আইডিসহ, এবং পরে আসল সার্টিফিকেট দিয়ে বদলানো যাবে।"
 ,
 "Yes. Every package includes revision rounds — 2 for Basic, 4 for Standard, and unlimited during the build for Premium, which also includes 30 days of priority support after delivery.":"হ্যাঁ। প্রতিটি প্যাকেজে সংশোধনের সুযোগ আছে — বেসিকে ২ বার, স্ট্যান্ডার্ডে ৪ বার এবং প্রিমিয়ামে তৈরির সময় সীমাহীন, সঙ্গে ডেলিভারির পর ৩০ দিনের অগ্রাধিকার সাপোর্ট।"
 };
@@ -1840,8 +2121,8 @@ function applyStaticLang(){
   }});
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(translateNode);
- $$("[placeholder],[aria-label],[title]").forEach(function(el){
-  ["placeholder","aria-label","title"].forEach(function(attr){
+ $$("[placeholder],[aria-label],[title],[alt]").forEach(function(el){
+  ["placeholder","aria-label","title","alt"].forEach(function(attr){
    if(!el.hasAttribute(attr))return;
    var store=origAttr.get(el)||{};origAttr.set(el,store);
    if(!(attr in store))store[attr]=el.getAttribute(attr);
@@ -1856,6 +2137,8 @@ function setLang(l){
  document.documentElement.setAttribute("lang",l==="bn"?"bn":"en");
  document.body.classList.toggle("bn",l==="bn");
  langBtn.textContent=l==="bn"?"EN":"বাংলা";
+ document.title=l==="bn"?"আলামিন সিকদার — বাংলাদেশের প্রফেশনাল ডিজাইনার ও ওয়েব ডেভেলপার":"ALAMIN SIKDER — Professional Designer & Web Developer in Bangladesh";
+ var ghost=$(".hero-ghost");if(ghost)ghost.textContent=l==="bn"?"সিকদার":"SIKDER";
  renderDynamic(false);
  var mqText=l==="bn"?"আলামিন সিকদার · লোগো · ওয়েবসাইট · অ্যাপ ✦ ":"Alamin Sikder · Logo · Website · App ✦ ";
  [["#mq1","out"],["#mq2","grad"]].forEach(function(pair){
@@ -1863,6 +2146,7 @@ function setLang(l){
   $(pair[0]).innerHTML=h+h;
  });
  applyStaticLang();
+ langBtn.setAttribute("aria-label",l==="bn"?"ভাষা ইংরেজিতে বদলান":"Switch language to Bengali");
  if(window.__refreshFormErrors)window.__refreshFormErrors();
  if(window.__onLang)window.__onLang();
  if(window.__restartTyping)window.__restartTyping();
@@ -1897,8 +2181,8 @@ onScrollFrame();
 
 /* ---------- TYPING ---------- */
 var ROLES={
- en:["Professional Designer & Developer","Logo · Website · App","React & Next.js Developer","E-commerce Builder"],
- bn:["প্রফেশনাল ডিজাইনার ও ডেভেলপার","লোগো · ওয়েবসাইট · অ্যাপ","React ও Next.js ডেভেলপার","ই-কমার্স নির্মাতা"]
+ en:["I build websites that win customers","E-commerce & booking platforms","Logos with a premium identity","Fast on every Android phone"],
+ bn:["গ্রাহক আনে এমন ওয়েবসাইট তৈরি করি","ই-কমার্স ও বুকিং প্ল্যাটফর্ম","প্রিমিয়াম পরিচয়ের লোগো","প্রতিটি Android ফোনে দ্রুত"]
 };
 var typed=$("#typed"),ri=0,ci=0,del=false,typeTimer=null;
 function typeStep(){
@@ -1947,8 +2231,10 @@ $("#filters").addEventListener("click",function(e){
  });
 });
 
-/* ---------- 3D TILT ---------- */
+/* ---------- 3D TILT + TOUCH + HAPTIC ---------- */
 var fine=window.matchMedia("(pointer:fine)").matches;
+var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function haptic(){if(!reducedMotion&&navigator.vibrate){try{navigator.vibrate(8)}catch(e){}}}
 function rafMove(el,apply){
  var tick=false,last=null,rect=null;
  el.addEventListener("pointerenter",function(){rect=el.getBoundingClientRect()});
@@ -1964,17 +2250,42 @@ function rafMove(el,apply){
  el.addEventListener("pointerleave",function(){rect=null;apply(null,null)});
 }
 window.__bindTilt=function(){
- if(!fine)return;
+ if(reducedMotion)return;
  $$(".tilt").forEach(function(card){
   if(card.dataset.tiltBound)return;
   card.dataset.tiltBound="1";
-  rafMove(card,function(x,y){
-   card.style.transform=x===null?"":"perspective(900px) rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg) translateY(-4px)";
-  });
+  var raf=0,rect=null;
+  function apply(x,y,press){
+   card.style.setProperty("--gx",((x+.5)*100).toFixed(1)+"%");
+   card.style.setProperty("--gy",((y+.5)*100).toFixed(1)+"%");
+   card.style.transform="perspective(950px) rotateY("+(x*11).toFixed(2)+"deg) rotateX("+(-y*11).toFixed(2)+"deg) translateY("+(press?2:-5)+"px) scale("+(press?0.985:1.015)+")";
+   card.classList.add("tilting");
+  }
+  function reset(){card.classList.remove("tilting");card.style.transform=""}
+  function bounce(){
+   card.classList.remove("tap-bounce");void card.offsetWidth;card.classList.add("tap-bounce");
+  }
+  card.addEventListener("animationend",function(e){if(e.animationName==="tapBounce")card.classList.remove("tap-bounce")});
+  card.addEventListener("pointerenter",function(){rect=card.getBoundingClientRect()});
+  card.addEventListener("pointermove",function(e){
+   if(e.pointerType==="touch")return; /* touch tilts on press, scrolling stays smooth */
+   if(!rect)rect=card.getBoundingClientRect();
+   var x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+   if(raf)cancelAnimationFrame(raf);
+   raf=requestAnimationFrame(function(){apply(x,y,false)});
+  },{passive:true});
+  card.addEventListener("pointerleave",function(){rect=null;reset()});
+  card.addEventListener("pointerdown",function(e){
+   rect=card.getBoundingClientRect();
+   apply((e.clientX-rect.left)/rect.width-.5,(e.clientY-rect.top)/rect.height-.5,true);
+   if(e.pointerType==="touch")haptic();
+  },{passive:true});
+  card.addEventListener("pointerup",function(){reset();bounce()},{passive:true});
+  card.addEventListener("pointercancel",reset,{passive:true});
  });
 };
 window.__bindTilt();
-if(fine){
+if(fine&&!reducedMotion){
  var portrait=$("#portrait");
  rafMove(portrait,function(x,y){
   portrait.style.transform=x===null?"":"rotateY("+(x*14)+"deg) rotateX("+(-y*12)+"deg) scale(1.02)";
@@ -1985,6 +2296,48 @@ if(fine){
   hero.style.setProperty("--mx",x===null?0:x.toFixed(3));
   hero.style.setProperty("--my",y===null?0:y.toFixed(3));
  });
+}
+/* portrait touch press */
+(function(){
+ var portrait=$("#portrait");
+ portrait.addEventListener("pointerdown",function(e){
+  if(reducedMotion)return;
+  var r=portrait.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  portrait.style.transform="rotateY("+(x*12)+"deg) rotateX("+(-y*10)+"deg) scale(.99)";
+  if(e.pointerType==="touch")haptic();
+ },{passive:true});
+ ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+  portrait.addEventListener(ev,function(){portrait.style.transform=""},{passive:true});
+ });
+})();
+/* magnetic buttons + tap haptic */
+if(fine&&!reducedMotion){
+ $$(".btn").forEach(function(btn){
+  if(btn.closest("header"))return;
+  btn.addEventListener("pointermove",function(e){
+   var r=btn.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   btn.style.transform="translate("+(x*9).toFixed(1)+"px,"+(y*7-3).toFixed(1)+"px)";
+  },{passive:true});
+  btn.addEventListener("pointerleave",function(){btn.style.transform=""});
+ });
+}
+document.addEventListener("pointerdown",function(e){
+ if(e.pointerType!=="touch")return;
+ if(e.target.closest(".btn,.soc-tile,.soc-card,.filters button,.cert-tool,.lang-btn,.icon-btn"))haptic();
+},{passive:true});
+/* depth parallax on background glows while scrolling */
+if(!reducedMotion){
+ var glows=$$(".glow"),glowTick=false;
+ window.addEventListener("scroll",function(){
+  if(glowTick)return;glowTick=true;
+  requestAnimationFrame(function(){
+   glowTick=false;
+   var y=window.scrollY;
+   glows.forEach(function(g,i){g.style.transform="translate3d(0,"+(y*(0.04+i*0.025)).toFixed(1)+"px,0)"});
+  });
+ },{passive:true});
 }
 
 /* ---------- CONTACT FORM -> WHATSAPP (every field required) ---------- */
@@ -2074,7 +2427,7 @@ function fmtTime(tz,seconds){
 }
 function updateClock(){
  var bn=LANG==="bn",now=new Date();
- $("#clockLabel").textContent=bn?"বাংলাদেশ সময় · এশিয়া/ঢাকা (GMT+৬)":"Bangladesh Time · Asia/Dhaka (GMT+6)";
+ $("#clockLabel").textContent=bn?"বাংলাদেশ সময় · এশিয়া/ঢাকা (জিএমটি+৬)":"Bangladesh Time · Asia/Dhaka (GMT+6)";
  var parts={};
  try{
   new Intl.DateTimeFormat(bn?"bn-BD":"en-US",{timeZone:"Asia/Dhaka",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true})
@@ -2130,8 +2483,8 @@ function showProject(i){
  var bn=LANG==="bn",p=PROJECTS[i],d=PROJECT_FEATURES[p.t]||{f:[],fb:[],tech:[]};
  detailState={type:"project",i:i};
  openDetail(
-  (p.img?'<img class="pd-img" src="'+p.img+'" alt="'+p.t+' website screenshot by Alamin Sikder">':"")+
-  '<div class="pd-body"><h2>'+p.t+"</h2>"+
+  (p.img?'<img class="pd-img" src="'+p.img+'" alt="'+(bn?(p.tbn||p.t):(p.tb||p.t))+(bn?" ওয়েবসাইট স্ক্রিনশট — আলামিন সিকদার":" website screenshot by Alamin Sikder")+'">':"")+
+  '<div class="pd-body"><h2>'+(bn?(p.tbn||p.t):(p.tb||p.t))+"</h2>"+
   '<p class="pd-desc">'+(bn?p.db:p.d)+"</p>"+
   "<h3>"+(bn?"ফিচারসমূহ":"Features")+'</h3><ul class="pd-feats">'+(bn?d.fb:d.f).map(function(f){return "<li>"+f+"</li>"}).join("")+"</ul>"+
   "<h3>"+(bn?"টেকনোলজি":"Technologies")+'</h3><div class="tags">'+d.tech.map(function(t){return "<span>"+t+"</span>"}).join("")+"</div>"+
@@ -2218,7 +2571,7 @@ function renderBlog(){
   return '<article class="card proj tilt reveal in"><div class="proj-body">'+
    '<div class="tags"><span>'+(bn?p.catb:p.cat)+"</span></div>"+
    "<h3>"+(bn?p.tb:p.t)+"</h3><p>"+(bn?p.xb:p.x)+"</p>"+
-   '<p style="font-size:.85rem;font-weight:700">'+(bn?p.dateb:p.date)+" · Alamin Sikder</p>"+
+   '<p style="font-size:.85rem;font-weight:700">'+(bn?p.dateb:p.date)+" · "+(bn?"আলামিন সিকদার":"Alamin Sikder")+"</p>"+
    '<div class="proj-links" style="margin-top:10px"><a href="#" data-blog="'+i+'">'+(bn?"আর্টিকেল পড়ুন →":"Read Article →")+"</a></div></div></article>";
  }).join("");
  if(window.__bindTilt)window.__bindTilt();
@@ -2246,6 +2599,7 @@ document.addEventListener("click",function(e){
 /* language switch refresh for dynamic blocks */
 window.__onLang=function(){
  updateClock();renderVisitor();renderBlog();
+ if(window.__certLangRefresh)window.__certLangRefresh();
  if(detailState&&$("#projModal").classList.contains("open")){
   if(detailState.type==="project")showProject(detailState.i);
   else if(detailState.type==="service")showService(detailState.i);
@@ -2304,6 +2658,383 @@ function downloadResumePDF(){
  s.onerror=function(){window.open("https://wa.me/8801930604180?text="+encodeURIComponent("Hello Alamin Sikder! Please send me your resume PDF."),"_blank")};
  document.body.appendChild(s);
 }
+
+
+/* ---------- EXPERTISE FLIP CARDS (no invented percentages) ---------- */
+var EXPERTISE=[
+ ["i-code","Web Development","ওয়েব ডেভেলপমেন্ট","Complete business websites, stores and platforms — designed, built and delivered end to end.","সম্পূর্ণ ব্যবসায়িক ওয়েবসাইট, স্টোর ও প্ল্যাটফর্ম — ডিজাইন থেকে ডেলিভারি পর্যন্ত।",["HTML5","CSS3","JavaScript","React"]],
+ ["i-phone","App Development","অ্যাপ ডেভেলপমেন্ট","Mobile-first web apps and app interfaces that feel fast and natural on Android phones.","Android ফোনে দ্রুত ও স্বাভাবিক অনুভূতির মোবাইল-প্রথম ওয়েব অ্যাপ ও অ্যাপ ইন্টারফেস।",["Web Apps","Android UI","Responsive"]],
+ ["i-pen","Logo Design","লোগো ডিজাইন","Minimal, memorable logos and brand marks — like the gold AS identity of this portfolio.","মিনিমাল ও মনে রাখার মতো লোগো ও ব্র্যান্ড মার্ক — এই পোর্টফোলিওর সোনালি AS পরিচয়ের মতো।",["Brand Identity","Favicon","Print & Web"]],
+ ["i-layout","UI/UX Design","UI/UX ডিজাইন","Clean layouts, clear user flow and interfaces visitors understand in seconds.","পরিষ্কার লেআউট, স্পষ্ট ইউজার ফ্লো আর সেকেন্ডেই বোঝা যায় এমন ইন্টারফেস।",["Figma","Wireframes","Design Systems"]],
+ ["i-gauge","Frontend Technologies","ফ্রন্টএন্ড প্রযুক্তি","Semantic markup, modern CSS, animation and accessible, fast-loading interfaces.","সেমান্টিক মার্কআপ, আধুনিক CSS, অ্যানিমেশন ও অ্যাক্সেসিবল দ্রুত ইন্টারফেস।",["HTML5","CSS3","JavaScript","Tailwind"]],
+ ["i-server","Backend Technologies","ব্যাকএন্ড প্রযুক্তি","APIs, dashboards, booking logic and payment flows wired in securely.","API, ড্যাশবোর্ড, বুকিং লজিক ও পেমেন্ট ফ্লো নিরাপদে যুক্ত করা।",["Node.js","Next.js","REST APIs"]],
+ ["i-palette","Graphic Design","গ্রাফিক ডিজাইন","Posters, banners, social creatives and brand visuals in a consistent style.","একই স্টাইলে পোস্টার, ব্যানার, সোশ্যাল ক্রিয়েটিভ ও ব্র্যান্ড ভিজ্যুয়াল।",["Photoshop","Illustrator","Social Media"]],
+ ["i-db","Database Technologies","ডাটাবেস প্রযুক্তি","Structured data for orders, bookings, users and business dashboards.","অর্ডার, বুকিং, ব্যবহারকারী ও ব্যবসায়িক ড্যাশবোর্ডের জন্য সুগঠিত ডেটা।",["Data Modeling","Dashboards","Records"]],
+ ["i-spark","Modern AI Tools","আধুনিক AI টুলস","AI-assisted drafting, checking and speed — with human design decisions and code quality.","AI-সহায়তায় খসড়া, যাচাই ও গতি — ডিজাইন সিদ্ধান্ত ও কোডের মান মানুষের হাতে।",["AI Workflow","Automation","Content"]],
+];
+window.__renderExpertise=function(){
+ var bn=LANG==="bn";
+ $("#expertiseGrid").innerHTML=EXPERTISE.map(function(x,i){
+  return '<button type="button" class="flip tilt" data-flip="'+i+'" aria-pressed="false" aria-label="'+(bn?x[2]:x[1])+' — '+(bn?"বিস্তারিত দেখতে চাপ দিন":"tap to flip for details")+'">'+
+   '<span class="flip-inner" style="display:block">'+
+   '<span class="flip-face flip-front"><span class="ic"><svg aria-hidden="true"><use href="#'+x[0]+'"/></svg></span><h3>'+(bn?x[2]:x[1])+'</h3><p>'+(bn?x[4]:x[3])+'</p><span class="flip-hint">'+(bn?"উল্টে দেখুন ↻":"Tap to flip ↻")+'</span></span>'+
+   '<span class="flip-face flip-back"><h3>'+(bn?x[2]:x[1])+'</h3><div class="tags">'+x[5].map(function(t){return "<span>"+t+"</span>"}).join("")+'</div><p>'+(bn?"এই ক্ষেত্রে প্রজেক্ট শুরু করতে চাইলে WhatsApp বা ইমেইলে মেসেজ করুন — কাস্টম কোটেশন ফ্রি।":"Want a project in this area? Message on WhatsApp or email — custom quotes are free.")+'</p><span class="flip-hint">'+(bn?"ফিরিয়ে আনুন ↻":"Tap to flip back ↻")+'</span></span>'+
+   '</span></button>';
+ }).join("");
+ if(window.__bindTilt)window.__bindTilt();
+};
+document.addEventListener("click",function(e){
+ var f=e.target.closest("[data-flip]");
+ if(!f)return;
+ var on=f.classList.toggle("flipped");
+ f.setAttribute("aria-pressed",on?"true":"false");
+ haptic();
+});
+
+/* ---------- CERTIFICATION GALLERY ----------
+   25 portfolio demonstration designs. Every one is clearly labeled
+   "Self-Issued Learning & Achievement Certificate" /
+   "Portfolio Demonstration Certificate". No institution, accreditation,
+   instructor or verification authority is claimed. To replace one with a
+   genuine certificate later, swap its entry here for the real record. */
+var CERT_CATS={
+ en:["All","Development","Design","Applications","Programming","Technology","Professional Skills"],
+ bn:["সব","ডেভেলপমেন্ট","ডিজাইন","অ্যাপ্লিকেশন","প্রোগ্রামিং","প্রযুক্তি","পেশাদার দক্ষতা"]
+};
+var DEMO_CERTS=[
+ ["Web Development","Development","Building complete, fast business websites end to end.","শুরু থেকে শেষ পর্যন্ত সম্পূর্ণ ও দ্রুত ব্যবসায়িক ওয়েবসাইট তৈরি।"],
+ ["Frontend Development","Development","Responsive interfaces with semantic markup and modern CSS.","সেমান্টিক মার্কআপ ও আধুনিক CSS দিয়ে রেসপন্সিভ ইন্টারফেস।"],
+ ["Backend Development","Development","APIs, dashboards and secure server-side logic.","API, ড্যাশবোর্ড ও নিরাপদ সার্ভার-সাইড লজিক।"],
+ ["Full-Stack Development","Development","Frontend, backend and database working as one product.","ফ্রন্টএন্ড, ব্যাকএন্ড ও ডাটাবেস এক পণ্য হিসেবে।"],
+ ["Responsive Web Design","Development","Layouts that stay beautiful on phone, tablet and desktop.","ফোন, ট্যাবলেট ও ডেস্কটপে সুন্দর থাকা লেআউট।"],
+ ["HTML5","Programming","Semantic, accessible page structure and forms.","সেমান্টিক ও অ্যাক্সেসিবল পেজ কাঠামো ও ফর্ম।"],
+ ["CSS3","Programming","Layout systems, animation and 3D transforms.","লেআউট সিস্টেম, অ্যানিমেশন ও 3D ট্রান্সফর্ম।"],
+ ["JavaScript","Programming","Interactive interfaces, async data and app logic.","ইন্টারঅ্যাক্টিভ ইন্টারফেস, অ্যাসিঙ্ক ডেটা ও অ্যাপ লজিক।"],
+ ["Programming Fundamentals","Programming","Problem solving, logic and clean code habits.","সমস্যা সমাধান, লজিক ও পরিষ্কার কোডের অভ্যাস।"],
+ ["Database Management","Programming","Structured records for orders, users and bookings.","অর্ডার, ব্যবহারকারী ও বুকিংয়ের সুগঠিত রেকর্ড।"],
+ ["UI/UX Design","Design","User flow, layout and interface systems people enjoy.","ইউজার ফ্লো, লেআউট ও উপভোগ্য ইন্টারফেস সিস্টেম।"],
+ ["Graphic Design","Design","Posters, banners and consistent brand visuals.","পোস্টার, ব্যানার ও একই ধাঁচের ব্র্যান্ড ভিজ্যুয়াল।"],
+ ["Professional Logo Design","Design","Minimal, memorable marks for web, social and print.","ওয়েব, সোশ্যাল ও প্রিন্টের জন্য মিনিমাল স্মরণীয় মার্ক।"],
+ ["Brand Identity Design","Design","Logo, color and typography working as one identity.","লোগো, রঙ ও টাইপোগ্রাফি এক পরিচয় হিসেবে।"],
+ ["Adobe Photoshop","Design","Photo editing and polished marketing creatives.","ছবি সম্পাদনা ও পরিপাটি মার্কেটিং ক্রিয়েটিভ।"],
+ ["Adobe Illustrator","Design","Vector logos and scalable brand artwork.","ভেক্টর লোগো ও স্কেলযোগ্য ব্র্যান্ড আর্টওয়ার্ক।"],
+ ["Figma and Interface Design","Design","Prototypes and developer-ready interface handoff.","প্রোটোটাইপ ও ডেভেলপারের জন্য প্রস্তুত ইন্টারফেস হ্যান্ডঅফ।"],
+ ["App Development","Applications","Mobile-first web apps with app-like experience.","অ্যাপের মতো অভিজ্ঞতার মোবাইল-প্রথম ওয়েব অ্যাপ।"],
+ ["Android App Development","Applications","Android-first screens, touch targets and performance.","Android-প্রথম স্ক্রিন, টাচ টার্গেট ও পারফরম্যান্স।"],
+ ["Mobile Application Design","Applications","Thumb-friendly flows for real Android users.","আসল Android ব্যবহারকারীর জন্য সহজ ফ্লো।"],
+ ["Software Development","Applications","Planning, building and shipping complete software products.","সম্পূর্ণ সফটওয়্যার পণ্যের পরিকল্পনা, তৈরি ও ডেলিভারি।"],
+ ["Web Security","Technology","Safe forms, secure links and honest payment handling.","নিরাপদ ফর্ম, সুরক্ষিত লিংক ও সৎ পেমেন্ট পরিচালনা।"],
+ ["Artificial Intelligence and Modern Web Technologies","Technology","AI-assisted workflows with modern web platforms.","আধুনিক ওয়েব প্ল্যাটফর্মের সঙ্গে AI-সহায়ক ওয়ার্কফ্লো।"],
+ ["Git and GitHub","Professional Skills","Version control, collaboration and clean project history.","ভার্সন কন্ট্রোল, সহযোগিতা ও পরিষ্কার প্রজেক্ট ইতিহাস।"],
+ ["Digital Technology","Professional Skills","Digital business tools, platforms and online presence.","ডিজিটাল ব্যবসার টুল, প্ল্যাটফর্ম ও অনলাইন উপস্থিতি।"]
+];
+var DEMO_TITLES_BN=["ওয়েব ডেভেলপমেন্ট","ফ্রন্টএন্ড ডেভেলপমেন্ট","ব্যাকএন্ড ডেভেলপমেন্ট","ফুল-স্ট্যাক ডেভেলপমেন্ট","রেসপন্সিভ ওয়েব ডিজাইন","এইচটিএমএল৫","সিএসএস৩","জাভাস্ক্রিপ্ট","প্রোগ্রামিং ফান্ডামেন্টালস","ডাটাবেস ম্যানেজমেন্ট","ইউআই/ইউএক্স ডিজাইন","গ্রাফিক ডিজাইন","প্রফেশনাল লোগো ডিজাইন","ব্র্যান্ড আইডেন্টিটি ডিজাইন","অ্যাডোবি ফটোশপ","অ্যাডোবি ইলাস্ট্রেটর","ফিগমা ও ইন্টারফেস ডিজাইন","অ্যাপ ডেভেলপমেন্ট","অ্যান্ড্রয়েড অ্যাপ ডেভেলপমেন্ট","মোবাইল অ্যাপ্লিকেশন ডিজাইন","সফটওয়্যার ডেভেলপমেন্ট","ওয়েব সিকিউরিটি","কৃত্রিম বুদ্ধিমত্তা ও আধুনিক ওয়েব প্রযুক্তি","গিট ও গিটহাব","ডিজিটাল প্রযুক্তি"];
+var CERT_TITLES_BN=["HTML/CSS ফান্ডামেন্টালস","IELTS একাডেমিক রেডিনেস","ফাইন্যান্সিয়াল মডেলিং ও ভ্যালুয়েশন","AI এসেনশিয়ালস"];
+function demoTitle(i){return LANG==="bn"?DEMO_TITLES_BN[i]:DEMO_CERTS[i][0]}
+function certLabel(){return LANG==="bn"?"নিজে ইস্যু করা শিক্ষা ও অর্জনের সার্টিফিকেট":"Self-Issued Learning & Achievement Certificate"}
+function certType(){return LANG==="bn"?"পোর্টফোলিও ডেমোনস্ট্রেশন সার্টিফিকেট":"Portfolio Demonstration Certificate"}
+function certHolder(){return LANG==="bn"?"আলামিন সিকদার":"ALAMIN SIKDER"}
+var CERT_VARIANTS=["v-gold","v-navy","v-black","v-white"];
+var CERT_RECORD_DATE={en:"2 January 2027",bn:"২ জানুয়ারি ২০২৭"};
+function certRecordId(i){return "AS-PORT-2027-"+("00"+(i+1)).slice(-3)}
+function certCatLabel(cat){var idx=CERT_CATS.en.indexOf(cat);return LANG==="bn"&&idx>-1?CERT_CATS.bn[idx]:cat}
+var demoFilter="All",demoQuery="";
+window.__renderDemoCerts=function(){
+ var bn=LANG==="bn";
+ var search=$("#certSearch");
+ if(search)search.placeholder=bn?"সার্টিফিকেট খুঁজুন…":"Search certificates…";
+ $("#certFilters").innerHTML=CERT_CATS.en.map(function(c,i){
+  return '<button type="button" data-cert-filter="'+c+'" class="'+(demoFilter===c?"on":"")+'">'+(bn?CERT_CATS.bn[i]:c)+'</button>';
+ }).join("");
+ var shown=0;
+ $("#demoCertGrid").innerHTML=DEMO_CERTS.map(function(c,i){
+  var match=(demoFilter==="All"||c[1]===demoFilter)&&
+   (c[0]+" "+DEMO_TITLES_BN[i]+" "+c[1]+" "+certCatLabel(c[1])+" "+certRecordId(i)).toLowerCase().indexOf(demoQuery)>-1;
+  if(match)shown++;
+  return '<button type="button" class="demo-card tilt'+(match?"":" hide")+'" data-demo-cert="'+i+'" aria-label="'+demoTitle(i)+' — '+certLabel()+', '+certType()+' — '+certHolder()+'">'+
+   '<span class="mini-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+
+   '<span class="mc-label">'+certLabel()+'</span>'+
+   '<span class="mc-name">'+certHolder()+'</span>'+
+   '<span class="mc-title">'+demoTitle(i)+'</span>'+
+   '<span class="mc-cat">'+certCatLabel(c[1])+' · '+certType()+'</span>'+
+   '<span class="mc-foot"><span>'+num(certRecordId(i))+'</span><span class="mc-seal">AS</span><span>'+(bn?"২ জানু ২০২৭":"2 Jan 2027")+'</span></span>'+
+   '</span></span>'+
+   '<span class="demo-meta"><b>'+demoTitle(i)+'</b><small>'+certCatLabel(c[1])+' · '+(bn?"দেখতে চাপ দিন":"Tap to view")+' · '+num(certRecordId(i))+'</small></span>'+
+   '</button>';
+ }).join("");
+ $("#certCount").textContent=bn?("দেখানো হচ্ছে "+num(shown)+" / "+num(DEMO_CERTS.length)+"টি সার্টিফিকেট"):("Showing "+shown+" of "+DEMO_CERTS.length+" certificates");
+ var empty=$("#certEmpty");
+ empty.textContent=bn?"কোনো সার্টিফিকেট মেলেনি — অন্য শব্দ বা ক্যাটাগরি চেষ্টা করুন।":"No certificates match — try another search word or category.";
+ empty.classList.toggle("show",shown===0);
+ if(window.__bindTilt)window.__bindTilt();
+};
+$("#certFilters").addEventListener("click",function(e){
+ var b=e.target.closest("[data-cert-filter]");if(!b)return;
+ demoFilter=b.getAttribute("data-cert-filter");
+ window.__renderDemoCerts();haptic();
+});
+$("#certSearch").addEventListener("input",function(){
+ demoQuery=this.value.trim().toLowerCase();
+ window.__renderDemoCerts();
+});
+
+/* ---------- CERTIFICATE LIGHTBOX: fullscreen, zoom, details, PDF, QR ---------- */
+var certState=null,zoomScale=1,zoomX=0,zoomY=0;
+function certT(en,bn){return LANG==="bn"?bn:en}
+function applyZoom(){
+ $("#certZoomWrap").style.transform="translate("+zoomX+"px,"+zoomY+"px) scale("+zoomScale+")";
+ $("#certZoomReset").textContent=Math.round(zoomScale*100)+"%";
+}
+function setZoom(v){zoomScale=Math.max(1,Math.min(3,v));if(zoomScale===1){zoomX=0;zoomY=0}applyZoom()}
+$("#certZoomIn").addEventListener("click",function(){setZoom(zoomScale+0.25)});
+$("#certZoomOut").addEventListener("click",function(){setZoom(zoomScale-0.25)});
+$("#certZoomReset").addEventListener("click",function(){setZoom(1)});
+(function(){
+ var stage=$("#certStage"),pointers={},lastDist=0,dragging=false,lx=0,ly=0;
+ stage.addEventListener("pointerdown",function(e){
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  dragging=true;lx=e.clientX;ly=e.clientY;
+  try{stage.setPointerCapture(e.pointerId)}catch(err){}
+ });
+ stage.addEventListener("pointermove",function(e){
+  if(!pointers[e.pointerId])return;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var pts=Object.keys(pointers).map(function(k){return pointers[k]});
+  if(pts.length===2){
+   var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+   if(lastDist)setZoom(zoomScale*(d/lastDist));
+   lastDist=d;
+  }else if(dragging&&zoomScale>1){
+   zoomX+=e.clientX-lx;zoomY+=e.clientY-ly;lx=e.clientX;ly=e.clientY;applyZoom();
+  }
+ });
+ function end(e){delete pointers[e.pointerId];lastDist=0;if(!Object.keys(pointers).length)dragging=false}
+ stage.addEventListener("pointerup",end);
+ stage.addEventListener("pointercancel",end);
+ stage.addEventListener("dblclick",function(){setZoom(zoomScale>1?1:2)});
+ stage.addEventListener("wheel",function(e){
+  if(e.ctrlKey){e.preventDefault();setZoom(zoomScale+(e.deltaY<0?0.15:-0.15))}
+ },{passive:false});
+})();
+function openCertModal(){
+ $("#certModal").classList.add("open");
+ document.body.style.overflow="hidden";
+ $("#certModal").scrollTop=0;
+ setZoom(1);
+ $("#certClose").textContent=certT("Close ✕","বন্ধ করুন ✕");
+ $("#certZoomIn").setAttribute("aria-label",certT("Zoom in","জুম বাড়ান"));
+ $("#certZoomOut").setAttribute("aria-label",certT("Zoom out","জুম কমান"));
+ $("#certZoomReset").setAttribute("aria-label",certT("Reset zoom","জুম রিসেট"));
+ $("#certModal").setAttribute("aria-label",certT("Certificate preview","সার্টিফিকেট প্রিভিউ"));
+}
+function closeCertModal(){
+ $("#certModal").classList.remove("open");
+ document.body.style.overflow="";
+ if(certState&&certState.type==="demo"){
+  try{history.replaceState(null,"","#certificates")}catch(e){}
+ }
+ certState=null;
+}
+$("#certClose").addEventListener("click",closeCertModal);
+$("#certModal").addEventListener("click",function(e){if(e.target===this)closeCertModal()});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&$("#certModal").classList.contains("open"))closeCertModal();
+});
+function loadScriptOnce(src,check,cb){
+ if(check()){cb(true);return}
+ var s=document.createElement("script");s.src=src;s.async=true;
+ s.onload=function(){cb(check())};
+ s.onerror=function(){cb(false)};
+ document.body.appendChild(s);
+}
+function loadJsPdf(cb){
+ loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+  function(){return !!window.jspdf},cb);
+}
+function certDetailsHTML(rows){
+ return "<dl>"+rows.map(function(r){
+  return "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>";
+ }).join("")+"</dl>";
+}
+function showVerifiedCert(i){
+ var bn=LANG==="bn",c=CERTS[i];
+ certState={type:"verified",i:i};
+ $("#certModalTitle").textContent=(LANG==="bn"?CERT_TITLES_BN[i]:c[0])+" — "+certT("Verified Certificate","যাচাইকৃত সার্টিফিকেট");
+ $("#certZoomWrap").innerHTML='<img src="'+c[3]+'" alt="'+(LANG==="bn"?CERT_TITLES_BN[i]+" সার্টিফিকেট — আলামিন সিকদার":c[0]+" certificate of Alamin Sikder")+'">';
+ $("#certDetails").innerHTML=certDetailsHTML([
+  [certT("Certificate","সার্টিফিকেট"),LANG==="bn"?CERT_TITLES_BN[i]:c[0]],
+  [certT("Issued by","ইস্যু করেছে"),LANG==="bn"?c[1].replace("With Distinction","উইথ ডিস্টিংশন"):c[1]],
+  [certT("Score","স্কোর"),c[2]?num(c[2]):certT("Not shown on certificate","সার্টিফিকেটে দেখানো নেই")],
+  [certT("Credential ID","ক্রেডেনশিয়াল আইডি"),c[4]],
+  [certT("Issue date","ইস্যুর তারিখ"),bn?c[6].replace("ইস্যু ",""):c[5].replace("Issued ","")],
+  [certT("Holder","ধারক"),certHolder()]
+ ]);
+ $("#certActions").innerHTML=
+  '<button type="button" class="btn btn-grad" id="certPdfBtn">'+certT("Download PDF","PDF ডাউনলোড")+'</button>'+
+  '<a class="btn btn-ghost" href="'+c[3]+'" target="_blank" rel="noopener noreferrer">'+certT("Open Full Image ↗","সম্পূর্ণ ছবি খুলুন ↗")+'</a>';
+ $("#certPdfBtn").addEventListener("click",function(){downloadVerifiedPDF(i)});
+ openCertModal();
+}
+function downloadVerifiedPDF(i){
+ var c=CERTS[i];
+ loadJsPdf(function(ok){
+  if(!ok){window.open(c[3],"_blank");return}
+  var img=new Image();
+  img.onload=function(){
+   var cv=document.createElement("canvas");cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+   cv.getContext("2d").drawImage(img,0,0);
+   var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"landscape"});
+   doc.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",10,10,277,190);
+   doc.save("Alamin-Sikder-"+c[0].replace(/[^A-Za-z0-9]+/g,"-")+"-Certificate.pdf");
+  };
+  img.onerror=function(){window.open(c[3],"_blank")};
+  img.src=c[3];
+ });
+}
+function demoCertURL(i){
+ return "https://alaminsikder2007.github.io/#cert="+certRecordId(i);
+}
+function bigCertHTML(i){
+ var bn=LANG==="bn",c=DEMO_CERTS[i];
+ return '<span class="big-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+
+  '<span class="mc-label">'+certLabel()+'</span>'+
+  '<span class="mc-cat">'+certType()+'</span>'+
+  '<span class="mc-name">'+certHolder()+'</span>'+
+  '<span class="bc-rule"></span>'+
+  '<span class="mc-title">'+demoTitle(i)+'</span>'+
+  '<span class="bc-focus">'+(bn?c[3]:c[2])+' '+
+   certT("This portfolio record reflects a learning focus and project practice. It is self-issued for portfolio presentation and is not an accredited qualification.",
+         "এই পোর্টফোলিও রেকর্ডটি শিক্ষার ক্ষেত্র ও প্রজেক্ট অনুশীলনের প্রতিফলন। এটি পোর্টফোলিও উপস্থাপনার জন্য নিজে ইস্যু করা এবং স্বীকৃত যোগ্যতা নয়।")+'</span>'+
+  '<span class="bc-bottom">'+
+   '<span class="bc-col"><b>'+certT("Portfolio Record ID","পোর্টফোলিও রেকর্ড আইডি")+'</b>'+num(certRecordId(i))+
+    '<b style="margin-top:.6em">'+certT("Record Date","রেকর্ডের তারিখ")+'</b>'+(bn?CERT_RECORD_DATE.bn:CERT_RECORD_DATE.en)+'</span>'+
+   '<span class="bc-seal">AS</span>'+
+   '<span class="bc-qr" id="certQr"><span>QR</span></span>'+
+   '<span class="bc-col right"><span class="bc-sig">'+(bn?"আলামিন সিকদার":"Alamin Sikder")+'</span>'+
+    '<b>'+certT("Portfolio Signature","পোর্টফোলিও স্বাক্ষর")+'</b>'+
+    certT("Not an external authority","বাহ্যিক কর্তৃপক্ষ নয়")+'</span>'+
+  '</span>'+
+  '</span></span>';
+}
+function showDemoCert(i,pushHash){
+ var bn=LANG==="bn",c=DEMO_CERTS[i];
+ certState={type:"demo",i:i};
+ $("#certModalTitle").textContent=demoTitle(i)+" — "+certType();
+ $("#certZoomWrap").innerHTML=bigCertHTML(i);
+ $("#certDetails").innerHTML=certDetailsHTML([
+  [certT("Certificate title","সার্টিফিকেটের শিরোনাম"),demoTitle(i)],
+  [certT("Category","ক্যাটাগরি"),certCatLabel(c[1])],
+  [certT("Issuing label","ইস্যু লেবেল"),certLabel()],
+  [certT("Type","ধরন"),certType()],
+  [certT("Portfolio Record ID","পোর্টফোলিও রেকর্ড আইডি"),num(certRecordId(i))],
+  [certT("Record date","রেকর্ডের তারিখ"),bn?CERT_RECORD_DATE.bn:CERT_RECORD_DATE.en],
+  [certT("Holder","ধারক"),certHolder()],
+  [certT("Details link (QR)","বিস্তারিত লিংক (QR)"),demoCertURL(i)]
+ ])+'<p style="color:var(--mut);margin-top:14px;font-size:.93rem">'+
+  certT("This design was created for Alamin Sikder's portfolio. It is not issued, accredited or verified by any university, institution or training provider, and the QR code opens this portfolio record only — not third-party verification. It can be replaced with a genuine certificate later.",
+        "এই ডিজাইনটি আলামিন সিকদারের পোর্টফোলিওর জন্য তৈরি। এটি কোনো বিশ্ববিদ্যালয়, প্রতিষ্ঠান বা প্রশিক্ষণ প্রদানকারীর দ্বারা ইস্যু, স্বীকৃত বা যাচাইকৃত নয়, এবং QR কোড শুধু এই পোর্টফোলিও রেকর্ডটি খোলে — তৃতীয় পক্ষের যাচাই নয়। পরে এটি আসল সার্টিফিকেট দিয়ে বদলানো যাবে।")+"</p>";
+ $("#certActions").innerHTML=
+  '<button type="button" class="btn btn-grad" id="certPdfBtn">'+certT("Download PDF","PDF ডাউনলোড")+'</button>'+
+  '<a class="btn btn-ghost" href="https://wa.me/8801930604180?text='+encodeURIComponent("Hello Alamin Sikder! I saw your "+c[0]+" portfolio certificate ("+certRecordId(i)+") and want to discuss a project.")+'" target="_blank" rel="noopener noreferrer">'+certT("Discuss a Project","প্রজেক্ট নিয়ে কথা বলি")+'</a>';
+ $("#certPdfBtn").addEventListener("click",function(){downloadDemoPDF(i)});
+ openCertModal();
+ if(pushHash!==false){try{history.replaceState(null,"","#cert="+certRecordId(i))}catch(e){}}
+ /* QR opens this certificate record on the portfolio (not third-party verification) */
+ loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+  function(){return !!window.QRCode},function(ok){
+   var box=$("#certQr");if(!box)return;
+   if(!ok){box.innerHTML="<span>"+demoCertURL(i)+"</span>";return}
+   box.innerHTML="";
+   new window.QRCode(box,{text:demoCertURL(i),width:220,height:220,correctLevel:window.QRCode.CorrectLevel.M});
+  });
+}
+function downloadDemoPDF(i){
+ var c=DEMO_CERTS[i];
+ loadJsPdf(function(ok){
+  if(!ok)return;
+  var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"landscape"});
+  var W=297,H=210,variant=CERT_VARIANTS[i%4];
+  var pal={"v-gold":{bg:[253,248,236],ink:[42,31,8],acc:[168,123,18]},
+           "v-navy":{bg:[11,21,48],ink:[244,241,232],acc:[232,196,118]},
+           "v-black":{bg:[10,10,12],ink:[244,241,232],acc:[232,196,118]},
+           "v-white":{bg:[255,255,255],ink:[20,24,36],acc:[138,100,16]}}[variant];
+  doc.setFillColor(pal.bg[0],pal.bg[1],pal.bg[2]);doc.rect(0,0,W,H,"F");
+  doc.setDrawColor(pal.acc[0],pal.acc[1],pal.acc[2]);doc.setLineWidth(1.1);doc.rect(10,10,W-20,H-20);
+  doc.setLineWidth(0.35);doc.rect(14,14,W-28,H-28);
+  function center(t,y,size,bold,color){
+   doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);
+   doc.setTextColor(color[0],color[1],color[2]);doc.text(t,W/2,y,{align:"center"});
+  }
+  center("SELF-ISSUED LEARNING & ACHIEVEMENT CERTIFICATE",34,12.5,true,pal.acc);
+  center("Portfolio Demonstration Certificate",43,11,false,pal.ink);
+  center("ALAMIN SIKDER",66,34,true,pal.ink);
+  doc.setDrawColor(pal.acc[0],pal.acc[1],pal.acc[2]);doc.setLineWidth(0.8);doc.line(W/2-42,73,W/2+42,73);
+  var titleLines=doc.splitTextToSize(c[0],W-90);
+  doc.setFont("helvetica","bold");doc.setFontSize(24);doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
+  doc.text(titleLines,W/2,88,{align:"center"});
+  var ty=88+titleLines.length*10;
+  doc.setFont("helvetica","normal");doc.setFontSize(11.5);doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
+  doc.text(doc.splitTextToSize(c[2]+" This portfolio record reflects a learning focus and project practice. It is self-issued for portfolio presentation and is not an accredited qualification.",W-110),W/2,ty+4,{align:"center"});
+  /* seal */
+  doc.setFillColor(212,175,55);doc.circle(W/2,168,15,"F");
+  doc.setDrawColor(138,100,16);doc.setLineWidth(0.5);doc.circle(W/2,168,12.5);
+  doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(26,18,5);
+  doc.text("AS",W/2,173,{align:"center"});
+  /* record + date */
+  doc.setFontSize(10);doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
+  doc.setFont("helvetica","bold");doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
+  doc.text("PORTFOLIO RECORD ID",24,158);
+  doc.setFont("helvetica","normal");doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
+  doc.text(certRecordId(i),24,165);
+  doc.setFont("helvetica","bold");doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
+  doc.text("RECORD DATE",24,176);
+  doc.setFont("helvetica","normal");doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
+  doc.text(CERT_RECORD_DATE.en,24,183);
+  /* signature */
+  doc.setFont("times","italic");doc.setFontSize(19);doc.text("Alamin Sikder",W-24,162,{align:"right"});
+  doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(pal.acc[0],pal.acc[1],pal.acc[2]);
+  doc.text("PORTFOLIO SIGNATURE",W-24,170,{align:"right"});
+  doc.setFont("helvetica","normal");doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
+  doc.text("Not an external authority",W-24,177,{align:"right"});
+  /* QR from the preview if it rendered */
+  var qrImg=$("#certQr img"),qrCanvas=$("#certQr canvas"),qrData=null;
+  try{
+   if(qrCanvas)qrData=qrCanvas.toDataURL("image/png");
+   else if(qrImg&&qrImg.src.indexOf("data:")===0)qrData=qrImg.src;
+  }catch(e){}
+  if(qrData){
+   doc.setFillColor(255,255,255);doc.roundedRect(W/2+34,146,34,34,2,2,"F");
+   doc.addImage(qrData,"PNG",W/2+36,148,30,30);
+  }
+  doc.setFontSize(8.5);doc.setTextColor(pal.ink[0],pal.ink[1],pal.ink[2]);
+  doc.text(demoCertURL(i),W/2,196,{align:"center"});
+  doc.save("Alamin-Sikder-"+c[0].replace(/[^A-Za-z0-9]+/g,"-")+"-Portfolio-Certificate.pdf");
+ });
+}
+document.addEventListener("click",function(e){
+ var v=e.target.closest("[data-verified]");
+ if(v){showVerifiedCert(+v.getAttribute("data-verified"));return}
+ var d=e.target.closest("[data-demo-cert]");
+ if(d)showDemoCert(+d.getAttribute("data-demo-cert"));
+});
+window.__certLangRefresh=function(){
+ if(certState&&$("#certModal").classList.contains("open")){
+  if(certState.type==="verified")showVerifiedCert(certState.i);
+  else showDemoCert(certState.i,false);
+ }
+};
+/* deep link: #cert=AS-PORT-2027-001 opens that portfolio record */
+function openCertFromHash(){
+ var m=/^#cert=(AS-PORT-2027-\d{3})$/.exec(window.location.hash||"");
+ if(!m)return;
+ for(var i=0;i<DEMO_CERTS.length;i++){
+  if(certRecordId(i)===m[1]){showDemoCert(i,false);return}
+ }
+}
+window.addEventListener("hashchange",openCertFromHash);
+window.__renderExpertise();
+window.__renderDemoCerts();
+openCertFromHash();
 
 /* ---------- THREE.JS 3D BACKGROUND (computer only, loaded lazily) ----------
    Phones — in phone mode and in "Desktop site" mode alike — never download
