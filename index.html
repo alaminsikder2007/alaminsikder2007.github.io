@@ -693,23 +693,7 @@ body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .reflection{display:none}
  .floor{bottom:-8px}
  .mq-track span{font-size:1.7rem}
-}
-/* ===== NOTICE POPUP — shows on entry, 31 Dec 2026 – 1 Jan 2027 only (JS date gate) ===== */
-.notice-popup{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
- background:rgba(2,4,10,.84);cursor:pointer;
- padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.notice-popup.show{display:flex;animation:noticeFade .35s ease}
-@keyframes noticeFade{from{opacity:0}}
-.notice-card{position:relative;animation:noticePop .45s cubic-bezier(.2,.9,.3,1.15)}
-@keyframes noticePop{from{opacity:0;transform:scale(.92) translateY(16px)}}
-.notice-card img{display:block;width:auto;height:auto;max-width:min(94vw,540px);
- max-height:calc(100dvh - 54px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
- border-radius:14px;box-shadow:0 34px 90px rgba(0,0,0,.65)}
-.notice-close{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;
- border:2px solid rgba(255,255,255,.9);background:rgba(5,8,20,.82);color:#fff;cursor:pointer;
- font-size:1.35rem;line-height:1;display:grid;place-items:center;font-family:inherit;
- box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .2s,background .2s}
-.notice-close:hover{background:#c8102e;transform:scale(1.08)}
+ }
 </style>
 </head>
 <body>
@@ -1736,43 +1720,6 @@ try{
  if(window.requestIdleCallback)requestIdleCallback(load,{timeout:2500});
  else window.addEventListener("load",function(){setTimeout(load,350)});
 })();
-})();
-</script>
-<!-- Notice popup: appears automatically on entry from 31 Dec 2026 to
-     1 Jan 2027 24:00 (Bangladesh time); after that it never shows again.
-     Tap the cross or anywhere on the popup to close it. -->
-<div class="notice-popup" id="noticePopup" role="dialog" aria-modal="true" aria-label="শুভ ইংরেজি নববর্ষ ২০২৭ — আলামিন সিকদার">
- <figure class="notice-card">
-  <img id="noticeImg" width="1600" height="1600" fetchpriority="high" alt="শুভ ইংরেজি নববর্ষ ২০২৭ — নতুন বছর হোক সাফল্য ও সমৃদ্ধিতে ভরপুর — আলামিন সিকদার, ছাত্র ও রাজনীতিবিদ">
-  <button class="notice-close" id="noticeClose" type="button" aria-label="বন্ধ করুন">&#10005;</button>
- </figure>
-</div>
-<script>
-(function(){
- /* Show window in Bangladesh time (UTC+6):
-    31 Dec 2026 00:00  ->  2 Jan 2027 00:00 (exclusive),
-    so it shows through 1 January 24:00 and not after. */
- var start=Date.UTC(2026,11,30,18,0,0);
- var end=Date.UTC(2027,0,1,18,0,0);
- var now=Date.now();
- if(now<start||now>=end)return;
- var popup=document.getElementById("noticePopup");
- var img=document.getElementById("noticeImg");
- var closeBtn=document.getElementById("noticeClose");
- img.src="assets/notice-new-year-2027.jpg";
- popup.classList.add("show");
- var prevOverflow=document.documentElement.style.overflow;
- document.documentElement.style.overflow="hidden";
- try{closeBtn.focus({preventScroll:true});}catch(e){}
- function close(){
-  popup.classList.remove("show");
-  document.documentElement.style.overflow=prevOverflow;
-  document.removeEventListener("keydown",onKey);
- }
- function onKey(e){if(e.key==="Escape")close();}
- /* Tap anywhere — the cross, the poster, or the dark area — to dismiss. */
- popup.addEventListener("click",close);
- document.addEventListener("keydown",onKey);
 })();
 </script>
 </body>
