@@ -1,7 +1,7 @@
 /* ALAMIN SIKDER portfolio — service worker (GitHub Pages root file).
    Upload this file next to index.html so the site installs as a PWA and
    keeps working offline after the first visit. */
-var CACHE = "alamin-sikder-v1";
+var CACHE = "alamin-sikder-v2";
 var CORE = [
  "./",
  "./index.html",
@@ -11,7 +11,9 @@ var CORE = [
  "./assets/favicon.png",
  "./assets/icon-maskable-512.png",
  "./assets/hero-full.jpg",
- "./assets/profile.jpg"
+ "./assets/profile.jpg",
+ "./assets/app-logo.jpg",
+ "./assets/app-icon.png"
 ];
 
 self.addEventListener("install", function (event) {

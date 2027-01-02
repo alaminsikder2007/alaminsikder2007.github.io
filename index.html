@@ -1390,6 +1390,179 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 @media(min-width:1561px){.links a.nav-xwide{display:flex}}
 .links a.nav-wide{display:none}
 @media(min-width:1281px){.links a.nav-wide{display:flex}}
+
+/* ===== OFFICIAL MOBILE APPLICATION — black & gold app identity =====
+   The app keeps its own identity (original white/gold AS logo on black),
+   separate from the website logo, inside the site's navy layout. */
+.links a.nav-app{display:none}
+@media(min-width:1281px){.links a.nav-app{display:flex}}
+@media(max-width:860px){.links a.nav-app{display:flex}}
+.app-panel{position:relative;overflow:hidden;border-radius:30px;margin-top:38px;
+ background:radial-gradient(720px 420px at 88% -10%,rgba(212,175,55,.20),transparent 62%),radial-gradient(560px 380px at -8% 108%,rgba(99,102,241,.20),transparent 60%),linear-gradient(160deg,#0b0b10,#050505 55%,#0a0a12);
+ border:1px solid rgba(212,175,55,.38);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(246,226,122,.18);
+ color:#f4f1e8;padding:clamp(26px,4.5vw,52px)}
+.app-panel::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(rgba(212,175,55,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.05) 1px,transparent 1px);background-size:44px 44px;
+ -webkit-mask-image:radial-gradient(80% 80% at 50% 40%,#000,transparent);mask-image:radial-gradient(80% 80% at 50% 40%,#000,transparent)}
+.app-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);align-items:center}
+.app-lockup{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.app-icon-tile{width:104px;height:104px;flex:none;border-radius:26px;overflow:hidden;background:#000;
+ border:1px solid rgba(212,175,55,.5);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 6px rgba(212,175,55,.08)}
+.app-icon-tile img{width:100%;height:100%;object-fit:cover}
+.app-logo-tile{flex:1;min-width:210px;max-width:340px;border-radius:20px;overflow:hidden;background:#000;
+ border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.app-logo-tile img{width:100%;height:auto}
+.app-tile-labels{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
+.app-tile-labels span{font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#e8c476}
+.app-tile-labels span:first-child{width:104px;text-align:center}
+.app-desc{color:#c9cede;font-size:1.03rem;margin:22px 0 0;max-width:560px}
+.app-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;max-width:560px}
+.app-meta div{background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:13px 16px}
+.app-meta span{display:block;font-size:.74rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#e8c476}
+.app-meta b{font-size:.98rem;color:#fff}
+.app-meta div:last-child{grid-column:span 2}
+.app-info{margin-top:26px}
+.app-info h3,.app-install h3{font-family:'Sora',sans-serif;font-size:1.08rem;color:#fff;margin-bottom:12px}
+.app-info ul{list-style:none;display:grid;gap:9px}
+.app-info li{position:relative;padding-left:30px;color:#c9cede;font-size:.96rem}
+.app-info li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;
+ background:linear-gradient(140deg,#f6e27a,#b8860b);color:#1a1405;font-weight:900;font-size:.78rem;display:grid;place-items:center}
+.app-install{margin-top:28px}
+.app-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:appstep}
+.app-steps li{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 16px}
+.app-steps .n{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:800;
+ background:linear-gradient(140deg,#f6e27a,#d4af37 55%,#b8860b);color:#1a1405;box-shadow:0 6px 0 #6e5510,0 14px 26px rgba(0,0,0,.45);margin-bottom:12px}
+.app-steps b{display:block;color:#fff;font-size:.97rem;line-height:1.35;margin-bottom:5px}
+.app-steps p{color:#a7aec4;font-size:.88rem;line-height:1.5}
+.app-side{display:flex;flex-direction:column;align-items:center;gap:26px}
+.app-stage{position:relative;perspective:1200px;padding:14px 0 6px}
+.app-stage::before{content:"";position:absolute;left:50%;top:50%;width:340px;height:340px;max-width:88vw;aspect-ratio:1;
+ transform:translate(-50%,-52%);border-radius:50%;border:2px dashed rgba(212,175,55,.4);animation:spin 30s linear infinite}
+.app-stage::after{content:"";position:absolute;left:50%;bottom:-4px;width:230px;height:44px;transform:translateX(-50%);
+ background:radial-gradient(ellipse at center,rgba(212,175,55,.4),transparent 70%);filter:blur(6px)}
+.phone{position:relative;z-index:1;width:min(272px,74vw);aspect-ratio:9/18.6;border-radius:42px;background:#101016;
+ border:1px solid rgba(255,255,255,.22);padding:11px;
+ box-shadow:inset 0 0 0 2px #26262f,0 50px 90px rgba(0,0,0,.7),0 0 70px rgba(212,175,55,.16);
+ transform:rotateY(-13deg) rotateX(4deg);transform-style:preserve-3d;animation:appFloat 6s ease-in-out infinite}
+.phone::before,.phone::after{content:"";position:absolute;right:-3px;width:3px;border-radius:3px;background:#3a3a46}
+.phone::before{top:118px;height:64px}
+.phone::after{top:196px;height:42px}
+@keyframes appFloat{50%{transform:rotateY(-9deg) rotateX(2deg) translateY(-14px)}}
+.phone-screen{height:100%;border-radius:33px;overflow:hidden;background:radial-gradient(300px 300px at 50% 18%,rgba(212,175,55,.22),transparent 65%),#000;
+ display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 22px 16px;position:relative}
+.phone-notch{width:84px;height:22px;border-radius:99px;background:#101016;border:1px solid rgba(255,255,255,.12);margin-bottom:auto;position:relative}
+.phone-notch::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-radius:50%;background:#2b3a55;transform:translateY(-50%)}
+.phone-screen img{width:86%;border-radius:14px}
+.phone-screen .p-name{font-family:'Sora',sans-serif;font-weight:800;letter-spacing:.14em;font-size:.92rem;color:#fff;margin-top:20px}
+.phone-screen .p-rule{width:54px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f6e27a,#b8860b);margin:12px 0}
+.phone-screen .p-sub{font-size:.78rem;font-weight:800;letter-spacing:.3em;color:#e8c476}
+.phone-screen .p-soon{margin-top:18px;padding:7px 16px;border-radius:99px;border:1px solid rgba(212,175,55,.55);
+ color:#f6e27a;font-size:.8rem;font-weight:800;background:rgba(212,175,55,.1)}
+.phone-home{margin-top:auto;width:104px;height:5px;border-radius:99px;background:rgba(255,255,255,.5)}
+.app-caption{position:relative;color:#a7aec4;font-size:.9rem;text-align:center;max-width:360px;margin-top:-8px}
+.app-download{position:relative;width:min(380px,100%);display:flex;align-items:center;gap:16px;text-align:left;
+ padding:18px 24px;border-radius:20px;cursor:pointer;color:#1a1405;
+ background:linear-gradient(160deg,#fbe98a,#e9c44f 42%,#c79a24 78%,#a87e14);
+ box-shadow:0 9px 0 #6e5510,0 30px 55px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(110,85,16,.45);
+ transition:transform .18s ease,box-shadow .18s ease}
+.app-download:hover{transform:translateY(-3px);box-shadow:0 12px 0 #6e5510,0 38px 65px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(110,85,16,.45)}
+.app-download:active{transform:translateY(6px);box-shadow:0 3px 0 #6e5510,0 16px 30px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.65)}
+.app-download .dl-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(26,20,5,.9);color:#f6e27a;
+ box-shadow:inset 0 1px 0 rgba(246,226,122,.35),0 10px 22px rgba(0,0,0,.35)}
+.app-download .dl-ic svg{width:27px;height:27px}
+.app-download b{display:block;font-family:'Sora',sans-serif;font-size:1.22rem;letter-spacing:.04em;line-height:1.15}
+.app-download small{display:block;font-weight:800;font-size:.86rem;color:#4d3d08;margin-top:3px}
+.app-status{position:relative;max-width:380px;text-align:center;color:#f6e27a;font-size:.93rem;font-weight:700;
+ background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:13px 18px}
+@media(max-width:1020px){
+ .app-grid{grid-template-columns:1fr}
+ .app-desc,.app-meta{max-width:none}
+}
+@media(max-width:680px){
+ .app-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-meta{grid-template-columns:1fr 1fr}
+ .app-icon-tile{width:88px;height:88px;border-radius:22px}
+ .app-tile-labels span:first-child{width:88px}
+ .app-download{width:100%}
+}
+@media(max-width:420px){
+ .app-meta{grid-template-columns:1fr}
+ .app-steps{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone,.app-stage::before{animation:none!important}
+ .app-download{transition:none}
+}
+/* header stays on one line with the Official App link */
+.links a{white-space:nowrap}
+@media(min-width:1021px) and (max-width:1560px){
+ .nav{gap:8px}.links{gap:2px}
+ .links a{padding:9px 6px;font-size:.87rem}
+}
+/* corner DOWNLOAD button — always visible */
+.app-corner{position:fixed;left:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;
+ display:flex;align-items:center;gap:11px;padding:9px 18px 9px 9px;border-radius:18px;color:#1a1405;
+ background:linear-gradient(160deg,#fbe98a,#e9c44f 45%,#c79a24);
+ box-shadow:0 6px 0 #6e5510,0 22px 44px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.65);
+ transition:transform .18s ease,box-shadow .18s ease}
+.app-corner:hover{transform:translateY(-3px);box-shadow:0 9px 0 #6e5510,0 28px 52px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.65)}
+.app-corner:active{transform:translateY(4px);box-shadow:0 2px 0 #6e5510,0 12px 26px rgba(0,0,0,.45)}
+.app-corner img{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid rgba(26,20,5,.35)}
+.app-corner b{display:block;font-family:'Sora',sans-serif;font-size:.92rem;letter-spacing:.03em;line-height:1.15}
+.app-corner small{display:block;font-weight:800;font-size:.76rem;color:#4d3d08}
+body:has(#installBtn.show) .app-corner{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* AI ASSISTANT — above the WhatsApp float */
+#toTop{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ai-float{position:fixed;right:20px;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;
+ width:60px;height:60px;border-radius:50%;border:1px solid rgba(212,175,55,.55);cursor:pointer;color:#fff;
+ background:linear-gradient(145deg,#38bdf8,#6366f1 55%,#9333ea);display:grid;place-items:center;
+ box-shadow:0 16px 38px rgba(99,102,241,.55);transition:transform .25s}
+.ai-float:hover{transform:scale(1.08)}
+.ai-float svg{width:29px;height:29px}
+.ai-float .ai-label{position:absolute;right:72px;top:50%;transform:translateY(-50%) translateX(8px);background:var(--nav);
+ border:1px solid var(--card-brd);color:var(--txt);font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:12px;
+ white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(12px)}
+.ai-float:hover .ai-label,.ai-float:focus-visible .ai-label{opacity:1;transform:translateY(-50%)}
+@media(hover:none){.ai-float .ai-label{display:none}}
+.ai-panel{position:fixed;right:20px;bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:72;
+ width:min(388px,calc(100vw - 28px));height:min(584px,calc(100dvh - 196px));display:none;flex-direction:column;overflow:hidden;
+ border-radius:24px;background:var(--bg2);color:var(--txt);border:1px solid rgba(212,175,55,.4);
+ box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.ai-panel.open{display:flex}
+.ai-head{display:flex;align-items:center;gap:12px;padding:15px 17px;color:#f4f1e8;
+ background:radial-gradient(300px 140px at 90% -40%,rgba(212,175,55,.35),transparent 65%),linear-gradient(150deg,#11111c,#050505)}
+.ai-head img{width:44px;height:44px;border-radius:13px;object-fit:cover;border:1px solid rgba(212,175,55,.55)}
+.ai-head b{font-family:'Sora',sans-serif;font-size:1rem;display:block;line-height:1.2}
+.ai-head span{font-size:.82rem;color:#c9cede}
+.ai-close{margin-left:auto;width:40px;height:40px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.2);
+ background:rgba(255,255,255,.07);color:#fff;font-size:1.05rem;cursor:pointer}
+.ai-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:86%;padding:11px 14px;border-radius:17px;font-size:.93rem;line-height:1.55;white-space:pre-line;word-break:break-word}
+.ai-msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--card-brd);border-bottom-left-radius:6px}
+.ai-msg.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
+.ai-msg a{color:var(--cyan);font-weight:800;text-decoration:underline}
+.ai-msg.me a{color:#fff}
+.ai-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:0 16px 12px;scrollbar-width:none}
+.ai-chips button{flex:none;padding:8px 13px;border-radius:99px;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.09);
+ color:var(--txt);font-family:inherit;font-weight:700;font-size:.83rem;cursor:pointer;min-height:38px}
+.ai-chips button:hover{background:rgba(212,175,55,.2)}
+.ai-form{display:flex;gap:9px;padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ border-top:1px solid var(--card-brd)}
+.ai-form input{flex:1;min-width:0;padding:12px 15px;border-radius:14px;border:1px solid var(--card-brd);
+ background:var(--input);color:var(--txt);font-family:inherit;font-size:.95rem;min-height:48px;outline:none}
+.ai-form input:focus{border-color:#d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.ai-form button{flex:none;padding:0 20px;border-radius:14px;border:0;background:var(--grad);color:#fff;
+ font-family:inherit;font-weight:800;font-size:.93rem;cursor:pointer;min-height:48px}
+@media(max-width:620px){
+ .app-corner{left:12px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 13px 6px 6px;border-radius:15px}
+ .app-corner img{width:30px;height:30px;border-radius:9px}
+ .app-corner b{font-size:.8rem}.app-corner small{font-size:.7rem}
+ .ai-float{right:12px;width:52px;height:52px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .ai-float svg{width:25px;height:25px}
+ #toTop{width:42px;height:42px;right:17px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .ai-panel{right:12px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(prefers-reduced-motion:reduce){.app-corner,.ai-float{transition:none}}
 </style>
 </head>
 <body>
@@ -1445,7 +1618,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
   <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER — original gold AS logo"></a>
   <nav class="links" id="navLinks" aria-label="Main navigation">
    <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-   <a href="#projects">Projects</a><a href="#case-studies" class="nav-xwide">Case Studies</a><a href="#accounts">Accounts</a><a href="#certificates" class="nav-wide">Certificates</a><a href="#services">Services</a>
+   <a href="#projects">Projects</a><a href="#official-app" class="nav-app">Official App</a><a href="#case-studies" class="nav-xwide">Case Studies</a><a href="#accounts">Accounts</a><a href="#certificates" class="nav-wide">Certificates</a><a href="#services">Services</a>
    <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav-actions">
@@ -1687,6 +1860,70 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
   </div>
  </section>
 
+ <!-- OFFICIAL MOBILE APPLICATION -->
+ <section id="official-app">
+  <span class="kicker">Official Mobile Application</span>
+  <h2 class="sec">ALAMIN SIKDER <span class="grad">OFFICIAL APP</span></h2>
+  <div class="app-panel reveal">
+   <div class="app-grid">
+    <div>
+     <div class="app-lockup">
+      <div class="app-icon-tile"><img src="assets/app-icon.png" alt="ALAMIN SIKDER official app icon — white A and gold S swoosh on black" width="512" height="512" decoding="async"></div>
+      <div class="app-logo-tile"><img src="assets/app-logo.jpg" alt="ALAMIN SIKDER official app logo — white A and gold S swoosh on black" width="252" height="137" decoding="async"></div>
+     </div>
+     <div class="app-tile-labels" aria-hidden="true"><span>App Icon</span><span>Official App Logo</span></div>
+     <p class="app-desc">The official Android application of Alamin Sikder, with its own original AS app logo — separate from the website logo. Version 1.0.1 is now available — tap DOWNLOAD APP and the APK (3.09 MB, Android 7.0 or higher) will download directly to your phone.</p>
+     <div class="app-meta">
+      <div><span>Platform</span><b>Android (APK)</b></div>
+      <div><span>Status</span><b>Available Now</b></div>
+      <div><span>Version</span><b>1.0.1</b></div>
+      <div><span>Android Version</span><b>Android 7.0 or higher</b></div>
+      <div><span>Download Size</span><b>3.09 MB</b></div>
+     </div>
+     <div class="app-info">
+      <h3>App Information</h3>
+      <ul>
+       <li>Original AS app logo and square app icon, exactly as provided.</li>
+       <li>Direct APK download from this official page — straight to your phone.</li>
+       <li>Version 1.0.1 · 3.09 MB · works on Android 7.0 or higher.</li>
+       <li>Signed official APK with an offline copy bundled, hosted on this website — no fake links.</li>
+      </ul>
+     </div>
+    </div>
+    <div class="app-side">
+     <div class="app-stage" aria-hidden="true">
+      <div class="phone">
+       <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <img src="assets/app-logo.jpg" alt="" width="252" height="137" decoding="async">
+        <div class="p-name">ALAMIN SIKDER</div>
+        <div class="p-rule"></div>
+        <div class="p-sub">OFFICIAL APP</div>
+        <div class="p-soon">Version 1.0.1</div>
+        <div class="phone-home"></div>
+       </div>
+      </div>
+     </div>
+     <p class="app-caption">App identity preview — download the APK to use the full app on your phone.</p>
+     <a class="app-download" id="appDownloadBtn" href="app/alamin-sikder.apk" download aria-label="Download the Alamin Sikder official app APK">
+      <span class="dl-ic"><svg aria-hidden="true"><use href="#i-download"/></svg></span>
+      <span><b>DOWNLOAD APP</b><small id="appDownloadSub">APK · Android 7.0+ · 3.09 MB</small></span>
+     </a>
+     <p class="app-status" id="appStatus" role="status" hidden>Your download should start automatically. If it does not, tap DOWNLOAD APP again.</p>
+    </div>
+   </div>
+   <div class="app-install">
+    <h3>How to Install</h3>
+    <ol class="app-steps">
+     <li><span class="n">1</span><b>Download the APK</b><p>Tap the DOWNLOAD APP button and the APK downloads directly to your phone.</p></li>
+     <li><span class="n">2</span><b>Open the downloaded file</b><p>Find the file in your Downloads and tap it.</p></li>
+     <li><span class="n">3</span><b>Follow the Android installation instructions</b><p>Allow install from your browser if Android asks, then tap Install.</p></li>
+     <li><span class="n">4</span><b>Launch the application</b><p>Open the app from your home screen.</p></li>
+    </ol>
+   </div>
+  </div>
+ </section>
+
  <!-- EXPERIENCE -->
  <section id="experience">
   <span class="kicker">Journey</span>
@@ -1905,7 +2142,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
     <h3>Quick Links</h3>
     <ul>
      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#profile">Profile</a></li><li><a href="#skills">Skills</a></li>
-     <li><a href="#projects">Projects</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#accounts">Accounts</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#process">How I Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#hire">Hire Me</a></li><li><a href="#blog">Blog</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#resume">Resume</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+     <li><a href="#projects">Projects</a></li><li><a href="#official-app">Official App</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#accounts">Accounts</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#process">How I Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#hire">Hire Me</a></li><li><a href="#blog">Blog</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#resume">Resume</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
     </ul>
    </div>
    <div>
@@ -1927,6 +2164,39 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 
 <button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <button id="installBtn" type="button" aria-label="Install this website as an app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg><span>Install App</span></button>
+
+<!-- Corner DOWNLOAD button: scrolls to the app section until the real APK
+     URL is set in APP_DOWNLOAD_URL, then downloads it directly. -->
+<a class="app-corner" id="appCornerBtn" href="app/alamin-sikder.apk" download aria-label="Download the Alamin Sikder official app APK">
+ <img src="assets/app-icon.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+ <span><b>DOWNLOAD APP</b><small id="appCornerSub">APK · 3.09 MB</small></span>
+</a>
+
+<!-- AI ASSISTANT: in-page answers from this site's real information.
+     No API key or secret is used anywhere in this page. -->
+<button class="ai-float" id="aiBtn" type="button" aria-label="Open AI Assistant" aria-expanded="false" aria-controls="aiPanel">
+ <span class="ai-label">AI Assistant</span>
+ <svg aria-hidden="true"><use href="#i-spark"/></svg>
+</button>
+<div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI Assistant">
+ <div class="ai-head">
+  <img src="assets/app-icon.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+  <div><b>AI Assistant</b><span>Ask about Alamin Sikder</span></div>
+  <button class="ai-close" id="aiClose" type="button" aria-label="Close">✕</button>
+ </div>
+ <div class="ai-msgs" id="aiMsgs" data-keep aria-live="polite"></div>
+ <div class="ai-chips" id="aiChips">
+  <button type="button" data-ai-q="pricing">What are your prices?</button>
+  <button type="button" data-ai-q="services">What services do you offer?</button>
+  <button type="button" data-ai-q="projects">Show your projects</button>
+  <button type="button" data-ai-q="app">How do I download the app?</button>
+  <button type="button" data-ai-q="contact">How can I contact you?</button>
+ </div>
+ <form class="ai-form" id="aiForm">
+  <input id="aiInput" type="text" placeholder="Ask a question…" aria-label="Ask a question" autocomplete="off" maxlength="300">
+  <button type="submit">Send</button>
+ </form>
+</div>
 
 <!-- PROJECT DETAIL -->
 <div class="modal" id="projModal" role="dialog" aria-modal="true" aria-label="Project details">
@@ -2386,7 +2656,46 @@ var BN={
 "MOBILE GADGET smartphone store with installment plans, designed and built by Alamin Sikder":"কিস্তির সুবিধাসহ মোবাইল গ্যাজেট স্মার্টফোন স্টোর, আলামিন সিকদারের ডিজাইন ও তৈরি",
 "JATRASETU bus, hotel and ship ticket booking platform by Alamin Sikder":"আলামিন সিকদারের যাত্রাসেতু বাস, হোটেল ও জাহাজের টিকিট বুকিং প্ল্যাটফর্ম",
 "Chat on WhatsApp":"WhatsApp-এ চ্যাট করুন","Back to top":"উপরে ফিরুন",
-"Install App":"অ্যাপ ইনস্টল করুন","Install this website as an app":"এই ওয়েবসাইটটি অ্যাপ হিসেবে ইনস্টল করুন"
+"Install App":"অ্যাপ ইনস্টল করুন","Install this website as an app":"এই ওয়েবসাইটটি অ্যাপ হিসেবে ইনস্টল করুন",
+"Official App":"অফিসিয়াল অ্যাপ","Official Mobile Application":"অফিসিয়াল মোবাইল অ্যাপ্লিকেশন",
+"ALAMIN SIKDER":"আলামিন সিকদার","OFFICIAL APP":"অফিসিয়াল অ্যাপ",
+"App Icon":"অ্যাপ আইকন","Official App Logo":"অফিসিয়াল অ্যাপ লোগো",
+"The official Android application of Alamin Sikder, with its own original AS app logo — separate from the website logo. The app is in preparation; the APK will be published for direct download from this page as soon as it is ready.":"আলামিন সিকদারের অফিসিয়াল Android অ্যাপ্লিকেশন, নিজস্ব মূল AS অ্যাপ লোগোসহ — ওয়েবসাইটের লোগো থেকে আলাদা। অ্যাপটি প্রস্তুতির পর্যায়ে আছে; তৈরি হলেই APK এই পেজ থেকে সরাসরি ডাউনলোডের জন্য প্রকাশ করা হবে।",
+"Platform":"প্ল্যাটফর্ম","Android (APK)":"Android (APK)","Coming Soon":"শীঘ্রই আসছে",
+"Version":"ভার্সন","Announced at release":"রিলিজের সময় জানানো হবে",
+"Android Version":"Android ভার্সন","Confirmed with the APK":"APK-এর সঙ্গে নিশ্চিত করা হবে",
+"App Information":"অ্যাপের তথ্য",
+"Original AS app logo and square app icon, exactly as provided.":"মূল AS অ্যাপ লোগো ও বর্গাকার অ্যাপ আইকন, হুবহু যেভাবে দেওয়া হয়েছে।",
+"Direct APK download from this official page once the app is released.":"অ্যাপ প্রকাশ হলে এই অফিসিয়াল পেজ থেকেই সরাসরি APK ডাউনলোড।",
+"Version and Android compatibility will be published with the APK file.":"ভার্সন ও Android সামঞ্জস্য APK ফাইলের সঙ্গেই প্রকাশ করা হবে।",
+"No download link is active until the real APK is ready — nothing fake.":"আসল APK তৈরি না হওয়া পর্যন্ত কোনো ডাউনলোড লিংক চালু নেই — ভুয়া কিছু নয়।",
+"App identity preview — the final interface will be shown here when the app is released.":"অ্যাপ পরিচিতির প্রিভিউ — অ্যাপ প্রকাশ হলে চূড়ান্ত ইন্টারফেস এখানেই দেখানো হবে।",
+"DOWNLOAD APP":"অ্যাপ ডাউনলোড করুন","Coming Soon — APK not yet available":"শীঘ্রই আসছে — APK এখনো পাওয়া যাচ্ছে না",
+"The APK is not available yet. This button will download the app directly to your phone as soon as the official APK is published here.":"APK এখনো পাওয়া যাচ্ছে না। অফিসিয়াল APK এখানে প্রকাশ হলেই এই বাটনে চাপ দিলে অ্যাপ সরাসরি আপনার ফোনে ডাউনলোড হবে।",
+"How to Install":"কীভাবে ইনস্টল করবেন",
+"Download the APK":"APK ডাউনলোড করুন","Tap the DOWNLOAD APP button on this page when the APK is released.":"APK প্রকাশ হলে এই পেজের অ্যাপ ডাউনলোড বাটনে চাপ দিন।",
+"Open the downloaded file":"ডাউনলোড করা ফাইলটি খুলুন","Find the file in your Downloads and tap it.":"Downloads-এ ফাইলটি খুঁজে তাতে চাপ দিন।",
+"Follow the Android installation instructions":"Android ইনস্টলের নির্দেশনা অনুসরণ করুন","Allow installation if Android asks, then tap Install.":"Android অনুমতি চাইলে অনুমতি দিন, তারপর Install-এ চাপ দিন।",
+"Launch the application":"অ্যাপ্লিকেশনটি চালু করুন","Open the app from your home screen.":"হোম স্ক্রিন থেকে অ্যাপটি খুলুন।",
+"Download the Alamin Sikder official app (coming soon)":"আলামিন সিকদারের অফিসিয়াল অ্যাপ ডাউনলোড করুন (শীঘ্রই আসছে)",
+"ALAMIN SIKDER official app icon — white A and gold S swoosh on black":"আলামিন সিকদারের অফিসিয়াল অ্যাপ আইকন — কালোর উপর সাদা A ও সোনালি S সোয়াশ",
+"ALAMIN SIKDER official app logo — white A and gold S swoosh on black":"আলামিন সিকদারের অফিসিয়াল অ্যাপ লোগো — কালোর উপর সাদা A ও সোনালি S সোয়াশ",
+"AI Assistant":"AI সহকারী","Ask about Alamin Sikder":"আলামিন সিকদার সম্পর্কে জিজ্ঞেস করুন",
+"Open AI Assistant":"AI সহকারী খুলুন","Ask a question":"প্রশ্ন করুন","Ask a question…":"প্রশ্ন লিখুন…","Send":"পাঠান",
+"What are your prices?":"আপনার দাম কত?","What services do you offer?":"আপনি কী কী সার্ভিস দেন?",
+"Show your projects":"আপনার প্রজেক্ট দেখান","How do I download the app?":"অ্যাপ কীভাবে ডাউনলোড করব?",
+"How can I contact you?":"কীভাবে যোগাযোগ করব?",
+"Available Now":"এখন পাওয়া যাচ্ছে","Download Size":"ডাউনলোডের আকার",
+"Android 7.0 or higher":"Android ৭.০ বা তার উপরে","Version 1.0.1":"ভার্সন ১.০.১",
+"The official Android application of Alamin Sikder, with its own original AS app logo — separate from the website logo. Version 1.0.1 is now available — tap DOWNLOAD APP and the APK (3.09 MB, Android 7.0 or higher) will download directly to your phone.":"আলামিন সিকদারের অফিসিয়াল Android অ্যাপ্লিকেশন, নিজস্ব মূল AS অ্যাপ লোগোসহ — ওয়েবসাইটের লোগো থেকে আলাদা। ভার্সন ১.০.১ এখন পাওয়া যাচ্ছে — অ্যাপ ডাউনলোড বাটনে চাপ দিলে APK (৩.০৯ MB, Android ৭.০ বা তার উপরে) সরাসরি আপনার ফোনে ডাউনলোড হবে।",
+"Direct APK download from this official page — straight to your phone.":"এই অফিসিয়াল পেজ থেকে সরাসরি APK ডাউনলোড — সোজা আপনার ফোনে।",
+"Version 1.0.1 · 3.09 MB · works on Android 7.0 or higher.":"ভার্সন ১.০.১ · ৩.০৯ MB · Android ৭.০ বা তার উপরে চলে।",
+"Signed official APK with an offline copy bundled, hosted on this website — no fake links.":"সাইন করা অফিসিয়াল APK, অফলাইন কপিসহ, এই ওয়েবসাইটেই রাখা — ভুয়া লিংক নয়।",
+"App identity preview — download the APK to use the full app on your phone.":"অ্যাপ পরিচিতির প্রিভিউ — APK ডাউনলোড করে ফোনে সম্পূর্ণ অ্যাপ ব্যবহার করুন।",
+"Your download should start automatically. If it does not, tap DOWNLOAD APP again.":"ডাউনলোড নিজে থেকেই শুরু হওয়ার কথা। না হলে আবার অ্যাপ ডাউনলোড বাটনে চাপ দিন।",
+"Tap the DOWNLOAD APP button and the APK downloads directly to your phone.":"অ্যাপ ডাউনলোড বাটনে চাপ দিন, APK সরাসরি আপনার ফোনে ডাউনলোড হবে।",
+"Allow install from your browser if Android asks, then tap Install.":"Android চাইলে ব্রাউজার থেকে ইনস্টলের অনুমতি দিন, তারপর Install-এ চাপ দিন।",
+"Download the Alamin Sikder official app APK":"আলামিন সিকদারের অফিসিয়াল অ্যাপ APK ডাউনলোড করুন"
 };
 var origText=new WeakMap(), origAttr=new WeakMap();
 function translateNode(node){
@@ -2475,6 +2784,152 @@ langBtn.addEventListener("click",function(){setLang(LANG==="bn"?"en":"bn")});
  }
 })();
 
+
+/* ---------- OFFICIAL APP DOWNLOAD ----------
+   Real signed APK v1.0.1 (3.09 MB, Android 7.0+) hosted on this site.
+   Both download buttons download it directly to the visitor's phone.
+   For a future release, replace app/alamin-sikder.apk and update the
+   version text in the app section. */
+var APP_DOWNLOAD_URL="app/alamin-sikder.apk";
+(function(){
+ var btn=$("#appDownloadBtn"),sub=$("#appDownloadSub"),status=$("#appStatus");
+ var corner=$("#appCornerBtn"),cornerSub=$("#appCornerSub");
+ if(APP_DOWNLOAD_URL){
+  [btn,corner].forEach(function(b){
+   if(!b)return;
+   b.setAttribute("href",APP_DOWNLOAD_URL);
+   b.setAttribute("download","");
+   b.removeAttribute("aria-disabled");
+  });
+  if(sub)sub.textContent="APK · Android 7.0+ · 3.09 MB";
+  if(cornerSub)cornerSub.textContent="APK · 3.09 MB";
+ }else if(btn){
+  btn.addEventListener("click",function(e){
+   e.preventDefault();
+   if(status)status.hidden=false;
+  });
+ }
+})();
+
+/* ---------- AI ASSISTANT ----------
+   Answers visitor questions from this site's real information only —
+   keyword/intent matching in English and Bengali, no API key, no
+   invented claims. Unknown questions go to WhatsApp. */
+(function(){
+ var panel=$("#aiPanel"),btn=$("#aiBtn"),closeBtn=$("#aiClose"),
+     msgs=$("#aiMsgs"),form=$("#aiForm"),input=$("#aiInput");
+ if(!panel||!btn||!msgs||!form)return;
+ var WA="https://wa.me/8801930604180";
+ var INTENTS=[
+  {id:"pricing",k:["website price","app price","logo price","ওয়েবসাইটের দাম","price","pricing","cost","package","rate","charge","how much","দাম","মূল্য","প্যাকেজ","খরচ","কত টাকা","রেট"],
+   en:"Alamin Sikder's packages:\n• Basic — $50: 1-page responsive website, delivery in 3 days\n• Standard — $150: up to 8 pages or a full online shop, delivery in 5 days\n• Premium — $300: custom web app / marketplace / booking, delivery in 7 days\nHourly rate: $10/hr. Custom quotes are always free — tell me what you need, or message on WhatsApp: "+WA,
+   bn:"আলামিন সিকদারের প্যাকেজ:\n• বেসিক — $৫০: ১ পেজের রেসপন্সিভ ওয়েবসাইট, ৩ দিনে ডেলিভারি\n• স্ট্যান্ডার্ড — $১৫০: ৮ পেজ পর্যন্ত বা সম্পূর্ণ অনলাইন শপ, ৫ দিনে ডেলিভারি\n• প্রিমিয়াম — $৩০০: কাস্টম ওয়েব অ্যাপ / মার্কেটপ্লেস / বুকিং, ৭ দিনে ডেলিভারি\nঘণ্টার রেট: $১০/ঘণ্টা। কাস্টম কোট সবসময় ফ্রি — কী লাগবে বলুন, অথবা WhatsApp-এ মেসেজ করুন: "+WA},
+  {id:"services",k:["service","offer","what do you do","logo","website","web app","e-commerce","ecommerce","shop","booking","সার্ভিস","কী করেন","কি করেন","লোগো","ওয়েবসাইট","অ্যাপ বান","দোকান"],
+   en:"Services by Alamin Sikder: logo & brand design, complete website development, web apps (dashboards, booking systems, marketplaces), e-commerce stores, responsive design, speed & SEO optimization, and API/backend integration. Which one do you need?",
+   bn:"আলামিন সিকদারের সার্ভিস: লোগো ও ব্র্যান্ড ডিজাইন, সম্পূর্ণ ওয়েবসাইট তৈরি, ওয়েব অ্যাপ (ড্যাশবোর্ড, বুকিং সিস্টেম, মার্কেটপ্লেস), ই-কমার্স স্টোর, রেসপন্সিভ ডিজাইন, গতি ও SEO অপ্টিমাইজেশন এবং API/ব্যাকএন্ড ইন্টিগ্রেশন। আপনার কোনটা লাগবে?"},
+  {id:"projects",k:["project","portfolio","work","built","প্রজেক্ট","পোর্টফোলিও","কাজ দেখ","বানিয়েছেন"],
+   en:"Projects designed and built by Alamin Sikder: MOBILE GADGET (smartphone store with installments), JATRASETU (bus/hotel/ship ticket booking), NARIPACK, ONVEXA (marketplace), onexaonline (digital services), Open Bangladesh and Bangladesh Bus Simulator 3D (browser games), and this portfolio website. See the Projects section on this page for details.",
+   bn:"আলামিন সিকদারের ডিজাইন ও তৈরি প্রজেক্ট: মোবাইল গ্যাজেট (কিস্তিসহ স্মার্টফোন স্টোর), যাত্রাসেতু (বাস/হোটেল/জাহাজ টিকিট বুকিং), নারিপ্যাক, অনভেক্সা (মার্কেটপ্লেস), ওয়ানেক্সা অনলাইন (ডিজিটাল সার্ভিস), ওপেন বাংলাদেশ ও বাংলাদেশ বাস সিমুলেটর 3D (ব্রাউজার গেম) এবং এই পোর্টফোলিও ওয়েবসাইট। বিস্তারিত এই পেজের প্রজেক্ট সেকশনে দেখুন।"},
+  {id:"certificates",k:["certificate","certification","course","সার্টিফিকেট","কোর্স"],
+   en:"Verified certificates: HTML/CSS Fundamentals (100%) and IELTS Academic Readiness (95%, With Distinction) from Science of Apps, plus Financial Modeling & Valuation and AI Essentials from FreeAcademy.ai. The site also has a clearly labeled self-issued learning certificate gallery — those are portfolio demonstrations, not institution-issued. See the Certificates section.",
+   bn:"যাচাইকৃত সার্টিফিকেট: Science of Apps থেকে HTML/CSS Fundamentals (১০০%) ও IELTS Academic Readiness (৯৫%, With Distinction), আর FreeAcademy.ai থেকে Financial Modeling & Valuation ও AI Essentials। সাইটে স্পষ্টভাবে লেবেল করা নিজের তৈরি শেখার সার্টিফিকেট গ্যালারিও আছে — সেগুলো পোর্টফোলিও প্রদর্শনী, কোনো প্রতিষ্ঠানের দেওয়া নয়। সার্টিফিকেট সেকশন দেখুন।"},
+  {id:"app",k:["app","apk","download","install","android","অ্যাপ","ডাউনলোড","ইনস্টল"],
+   en:"The ALAMIN SIKDER OFFICIAL APP version 1.0.1 is available now — 3.09 MB, for Android 7.0 or higher. Tap the DOWNLOAD APP button on this page (or the gold button in the corner) and the APK downloads directly to your phone. Then open the downloaded file, allow install from your browser if Android asks, tap Install, and launch the app.",
+   bn:"আলামিন সিকদার অফিসিয়াল অ্যাপের ভার্সন ১.০.১ এখন পাওয়া যাচ্ছে — ৩.০৯ MB, Android ৭.০ বা তার উপরের জন্য। এই পেজের অ্যাপ ডাউনলোড বাটনে (অথবা কোণের সোনালি বাটনে) চাপ দিলে APK সরাসরি আপনার ফোনে ডাউনলোড হবে। তারপর ডাউনলোড করা ফাইলটি খুলুন, Android চাইলে ব্রাউজার থেকে ইনস্টলের অনুমতি দিন, Install-এ চাপ দিন এবং অ্যাপ চালু করুন।"},
+  {id:"contact",k:["contact","whatsapp","email","phone","number","call","message","যোগাযোগ","হোয়াটসঅ্যাপ","ইমেইল","ফোন","নম্বর","কল করুন"],
+   en:"Contact Alamin Sikder:\n• WhatsApp: +880 1930-604180 ("+WA+")\n• Support number: +880 9697-704180\n• Email: sikderalamin2007@gmail.com\nReplies within 24 hours, every day, in English or Bengali.",
+   bn:"আলামিন সিকদারের সঙ্গে যোগাযোগ:\n• WhatsApp: +880 1930-604180 ("+WA+")\n• সাপোর্ট নম্বর: +880 9697-704180\n• ইমেইল: sikderalamin2007@gmail.com\nপ্রতিদিন ২৪ ঘণ্টার মধ্যে উত্তর, বাংলা বা English-এ।"},
+  {id:"hire",k:["hire","order","start","process","how to work","fiverr","upwork","freelancer","হায়ার","অর্ডার","শুরু","কীভাবে কাজ","কিভাবে কাজ"],
+   en:"To hire Alamin Sikder: message on WhatsApp ("+WA+") or hire safely through Fiverr, Upwork or Freelancer.com (links in the Accounts section). The process: tell your idea → free quote & plan → design first → build with updates → review & revisions → delivery & support.",
+   bn:"আলামিন সিকদারকে হায়ার করতে: WhatsApp-এ মেসেজ করুন ("+WA+") অথবা Fiverr, Upwork বা Freelancer.com দিয়ে নিরাপদে হায়ার করুন (লিংক অ্যাকাউন্ট সেকশনে)। প্রক্রিয়া: আপনার ধারণা বলুন → ফ্রি কোট ও পরিকল্পনা → আগে ডিজাইন → আপডেটসহ তৈরি → রিভিউ ও সংশোধন → ডেলিভারি ও সাপোর্ট।"},
+  {id:"payment",k:["pay","payment","bkash","nagad","payoneer","পেমেন্ট","টাকা দেব","বিকাশ","নগদ"],
+   en:"Payment: international clients pay safely through Fiverr, Upwork or Freelancer.com. Direct projects in Bangladesh: bKash, Nagad, Rocket, Upay, Islami Bank, Mastercard and Payoneer. Manual payments stay pending until verified — never share your PIN or OTP with anyone.",
+   bn:"পেমেন্ট: আন্তর্জাতিক ক্লায়েন্টরা Fiverr, Upwork বা Freelancer.com দিয়ে নিরাপদে পেমেন্ট করেন। বাংলাদেশে সরাসরি প্রজেক্টে: বিকাশ, নগদ, রকেট, উপায়, ইসলামী ব্যাংক, মাস্টারকার্ড ও Payoneer। ম্যানুয়াল পেমেন্ট যাচাই না হওয়া পর্যন্ত পেন্ডিং থাকে — কারো সঙ্গে PIN বা OTP শেয়ার করবেন না।"},
+  {id:"delivery",k:["delivery","how long","timeline","days","revision","support","ডেলিভারি","কত দিন","কতদিন","সময় লাগবে","সংশোধন"],
+   en:"Delivery time: Basic 3 days, Standard 5 days, Premium 7 days — the exact timeline is agreed before work starts. Revisions: 2 rounds (Basic), 4 rounds (Standard), unlimited during the build (Premium, plus 30 days of priority support).",
+   bn:"ডেলিভারির সময়: বেসিক ৩ দিন, স্ট্যান্ডার্ড ৫ দিন, প্রিমিয়াম ৭ দিন — কাজ শুরুর আগেই সঠিক সময় ঠিক করা হয়। সংশোধন: ২ বার (বেসিক), ৪ বার (স্ট্যান্ডার্ড), তৈরির সময় সীমাহীন (প্রিমিয়াম, সঙ্গে ৩০ দিন অগ্রাধিকার সাপোর্ট)।"},
+  {id:"about",k:["who","about","alamin","sikder","student","education","study","madrasa","where","location","আলামিন কে","কে তিনি","আলামিন","পরিচয়","ছাত্র","পড়াশোনা","মাদ্রাসা","কোথায়","বাড়ি"],
+   en:"Alamin Sikder is a professional designer & developer (logo, website, app) from Kalia, Narail, Bangladesh — a student & politician, studying in Fazil (degree) second year at Jamira Bazar Piprail Siddiqia Fazil Degree Madrasa, Fultala, Khulna. He builds e-commerce stores, booking platforms, marketplaces and business sites for clients worldwide, and is available for freelance work at $10/hr.",
+   bn:"আলামিন সিকদার একজন প্রফেশনাল ডিজাইনার ও ডেভেলপার (লোগো, ওয়েবসাইট, অ্যাপ), বাড়ি কালিয়া, নড়াইল, বাংলাদেশ — ছাত্র ও রাজনীতিবিদ, ফুলতলা, খুলনার জামিরা বাজার পিপরাইল সিদ্দিকিয়া ফাজিল ডিগ্রি মাদ্রাসায় ফাজিল (ডিগ্রি) দ্বিতীয় বর্ষে পড়ছেন। তিনি বিশ্বের ক্লায়েন্টদের জন্য ই-কমার্স স্টোর, বুকিং প্ল্যাটফর্ম, মার্কেটপ্লেস ও ব্যবসায়িক সাইট তৈরি করেন এবং $১০/ঘণ্টা রেটে ফ্রিল্যান্স কাজের জন্য উপলব্ধ।"},
+  {id:"greeting",k:["hello","hi","hey","assalamu","salam","হ্যালো","আসসালামু","সালাম"],
+   en:"Hello! I am the AI Assistant of Alamin Sikder. Ask me about his services, prices ($50/$150/$300 packages), projects, certificates, the official app, or how to hire him.",
+   bn:"আসসালামু আলাইকুম! আমি আলামিন সিকদারের AI সহকারী। তাঁর সার্ভিস, দাম ($৫০/$১৫০/$৩০০ প্যাকেজ), প্রজেক্ট, সার্টিফিকেট, অফিসিয়াল অ্যাপ অথবা হায়ার করার উপায় সম্পর্কে জিজ্ঞেস করুন।"}
+ ];
+ var FALLBACK={
+  en:"I could not find that in this website's information. For anything else, message Alamin Sikder directly on WhatsApp: "+WA+" — he replies within 24 hours. You can also ask me about services, prices, projects, certificates, the app, or contact details.",
+  bn:"এই ওয়েবসাইটের তথ্যে সেটা পেলাম না। অন্য যেকোনো বিষয়ে আলামিন সিকদারকে সরাসরি WhatsApp-এ মেসেজ করুন: "+WA+" — ২৪ ঘণ্টার মধ্যে উত্তর পাবেন। আমাকে সার্ভিস, দাম, প্রজেক্ট, সার্টিফিকেট, অ্যাপ বা যোগাযোগ সম্পর্কে জিজ্ঞেস করতে পারেন।"
+ };
+ function isBnText(t){return /[\u0980-\u09FF]/.test(t)}
+ function addMsg(text,who){
+  var d=document.createElement("div");
+  d.className="ai-msg "+who;
+  text.split(/(https:\/\/wa\.me\/[^\s)]+)/g).forEach(function(part){
+   if(/^https:\/\/wa\.me\//.test(part)){
+    var a=document.createElement("a");
+    a.href=part;a.target="_blank";a.rel="noopener noreferrer";
+    a.textContent="WhatsApp";
+    d.appendChild(a);
+   }else if(part){
+    d.appendChild(document.createTextNode(part));
+   }
+  });
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+ }
+ function answer(question,intentId){
+  var q=(question||"").toLowerCase(),best=null,bestScore=0;
+  INTENTS.forEach(function(it){
+   if(intentId&&it.id===intentId){best=it;bestScore=999;return}
+   if(intentId)return;
+   var score=0;
+   it.k.forEach(function(k){
+    var hit=k.length<=3&&/^[a-z]+$/.test(k)?new RegExp("\\b"+k+"\\b").test(q):q.indexOf(k)>-1;
+    if(hit)score+=k.length;
+   });
+   if(score>bestScore){bestScore=score;best=it}
+  });
+  var bn=isBnText(question||"")||(!question&&LANG==="bn")||(question&&LANG==="bn"&&!/[a-z]/i.test(question));
+  if(intentId)bn=LANG==="bn";
+  addMsg(best&&bestScore>0?(bn?best.bn:best.en):(bn?FALLBACK.bn:FALLBACK.en),"bot");
+ }
+ var greeted=false;
+ function openPanel(){
+  panel.classList.add("open");
+  btn.setAttribute("aria-expanded","true");
+  if(!greeted){
+   greeted=true;
+   addMsg(LANG==="bn"
+    ?"আসসালামু আলাইকুম! আমি আলামিন সিকদারের AI সহকারী। সার্ভিস, দাম, প্রজেক্ট, সার্টিফিকেট, অফিসিয়াল অ্যাপ বা যোগাযোগ সম্পর্কে যেকোনো প্রশ্ন করুন।"
+    :"Hello! I am the AI Assistant of Alamin Sikder. Ask me anything about his services, prices, projects, certificates, the official app, or contact details.","bot");
+  }
+  if(input)input.focus();
+ }
+ function closePanel(){
+  panel.classList.remove("open");
+  btn.setAttribute("aria-expanded","false");
+ }
+ btn.addEventListener("click",function(){
+  panel.classList.contains("open")?closePanel():openPanel();
+ });
+ if(closeBtn)closeBtn.addEventListener("click",closePanel);
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&panel.classList.contains("open"))closePanel();
+ });
+ $$("#aiChips button").forEach(function(chip){
+  chip.addEventListener("click",function(){
+   addMsg(chip.textContent.trim(),"me");
+   answer("",chip.getAttribute("data-ai-q"));
+  });
+ });
+ form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=input.value.trim();
+  if(!q)return;
+  addMsg(q,"me");
+  input.value="";
+  answer(q,null);
+ });
+})();
 
 /* ---------- THEME ---------- */
 var themeBtn=$("#themeBtn");
