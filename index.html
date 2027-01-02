@@ -147,7 +147,28 @@ gtag("js",new Date());gtag("config",GA_MEASUREMENT_ID);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Manrope:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-full.jpg" fetchpriority="high">
+<!-- Fonts load async (display=swap) so first paint in the app / on phones
+     never waits on Google Fonts; text swaps to the real fonts when ready. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Manrope:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Manrope:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+<script>
+/* IN-APP DETECTION: the Android app (WebView) sets "AlaminSikderApp" in its
+   user agent and loads this live website, so every website change appears
+   in the app automatically. Inside the app there is NO download option:
+   the corner DOWNLOAD button, the Official App promo section and the
+   Install App button are hidden (CSS below + DOM removal at page end).
+   In a normal browser they all stay visible. ?app=1 forces app mode. */
+(function(){
+ var inApp=false;
+ try{
+  inApp=/AlaminSikderApp/i.test(navigator.userAgent||"")||
+        /(?:^|[?&])app=(?:1|true)(?:&|$)/i.test(window.location.search||"");
+ }catch(e){}
+ window.__IN_APP__=inApp;
+ if(inApp)document.documentElement.classList.add("in-app");
+})();
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -1563,6 +1584,27 @@ body:has(#installBtn.show) .app-corner{bottom:calc(88px + max(env(safe-area-inse
  .ai-panel{right:12px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(prefers-reduced-motion:reduce){.app-corner,.ai-float{transition:none}}
+/* ===== IN-APP MODE (AlaminSikderApp WebView / ?app=1) =====
+   No download option inside the app. AI Assistant + WhatsApp stay. */
+html.in-app #official-app,
+html.in-app .app-corner,
+html.in-app #installBtn,
+html.in-app a[href="#official-app"],
+html.in-app li:has(>a[href="#official-app"]),
+html.in-app [data-ai-q="app"]{display:none!important}
+html.in-app body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+html.in-app header{padding-top:env(safe-area-inset-top,0px)}
+/* ===== OFFICIAL APP SECTION — extra polish (website only) ===== */
+.app-panel{box-shadow:0 44px 100px rgba(0,0,0,.6),0 0 90px rgba(212,175,55,.14),inset 0 1px 0 rgba(246,226,122,.22)}
+.app-download,.app-corner{overflow:hidden;isolation:isolate}
+.app-download::after,.app-corner::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);
+ transform:translateX(-130%);animation:appShine 3.6s ease-in-out infinite}
+.app-corner{position:fixed}
+@keyframes appShine{55%,100%{transform:translateX(130%)}}
+.app-icon-tile{box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 0 6px rgba(212,175,55,.1),0 0 44px rgba(212,175,55,.28)}
+.phone-screen .p-soon{box-shadow:0 0 24px rgba(212,175,55,.35)}
+@media(prefers-reduced-motion:reduce){.app-download::after,.app-corner::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1615,7 +1657,7 @@ body:has(#installBtn.show) .app-corner{bottom:calc(88px + max(env(safe-area-inse
 <div id="progress" aria-hidden="true"></div>
 <header>
  <div class="wrap nav">
-  <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER — original gold AS logo"></a>
+  <a class="logo" href="#home" aria-label="Alamin Sikder — home"><img src="assets/logo.png" alt="ALAMIN SIKDER — original gold AS logo" decoding="async" fetchpriority="high"></a>
   <nav class="links" id="navLinks" aria-label="Main navigation">
    <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
    <a href="#projects">Projects</a><a href="#official-app" class="nav-app">Official App</a><a href="#case-studies" class="nav-xwide">Case Studies</a><a href="#accounts">Accounts</a><a href="#certificates" class="nav-wide">Certificates</a><a href="#services">Services</a>
@@ -1682,7 +1724,7 @@ body:has(#installBtn.show) .app-corner{bottom:calc(88px + max(env(safe-area-inse
      <span class="rate">$10/hr</span>
     </figcaption>
    </figure>
-   <div class="reflection" aria-hidden="true"><img src="assets/hero-full.jpg" alt="" decoding="async"></div>
+   <div class="reflection" aria-hidden="true"><img src="assets/hero-full.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
    <div class="floor"></div>
   </div>
   <div class="scroll-hint"><i></i>Scroll</div>
@@ -1868,8 +1910,8 @@ body:has(#installBtn.show) .app-corner{bottom:calc(88px + max(env(safe-area-inse
    <div class="app-grid">
     <div>
      <div class="app-lockup">
-      <div class="app-icon-tile"><img src="assets/app-icon.png" alt="ALAMIN SIKDER official app icon — white A and gold S swoosh on black" width="512" height="512" decoding="async"></div>
-      <div class="app-logo-tile"><img src="assets/app-logo.jpg" alt="ALAMIN SIKDER official app logo — white A and gold S swoosh on black" width="252" height="137" decoding="async"></div>
+      <div class="app-icon-tile"><img src="assets/app-icon.png" alt="ALAMIN SIKDER official app icon — white A and gold S swoosh on black" width="512" height="512" loading="lazy" decoding="async"></div>
+      <div class="app-logo-tile"><img src="assets/app-logo.jpg" alt="ALAMIN SIKDER official app logo — white A and gold S swoosh on black" width="252" height="137" loading="lazy" decoding="async"></div>
      </div>
      <div class="app-tile-labels" aria-hidden="true"><span>App Icon</span><span>Official App Logo</span></div>
      <p class="app-desc">The official Android application of Alamin Sikder, with its own original AS app logo — separate from the website logo. Version 1.0.1 is now available — tap DOWNLOAD APP and the APK (3.09 MB, Android 7.0 or higher) will download directly to your phone.</p>
@@ -1887,6 +1929,7 @@ body:has(#installBtn.show) .app-corner{bottom:calc(88px + max(env(safe-area-inse
        <li>Direct APK download from this official page — straight to your phone.</li>
        <li>Version 1.0.1 · 3.09 MB · works on Android 7.0 or higher.</li>
        <li>Signed official APK with an offline copy bundled, hosted on this website — no fake links.</li>
+       <li>Always up to date: the app loads this live website, so any website change appears in the app automatically — no re-download needed.</li>
       </ul>
      </div>
     </div>
@@ -1895,7 +1938,7 @@ body:has(#installBtn.show) .app-corner{bottom:calc(88px + max(env(safe-area-inse
       <div class="phone">
        <div class="phone-screen">
         <div class="phone-notch"></div>
-        <img src="assets/app-logo.jpg" alt="" width="252" height="137" decoding="async">
+        <img src="assets/app-logo.jpg" alt="" width="252" height="137" loading="lazy" decoding="async">
         <div class="p-name">ALAMIN SIKDER</div>
         <div class="p-rule"></div>
         <div class="p-sub">OFFICIAL APP</div>
@@ -2691,6 +2734,7 @@ var BN={
 "Direct APK download from this official page — straight to your phone.":"এই অফিসিয়াল পেজ থেকে সরাসরি APK ডাউনলোড — সোজা আপনার ফোনে।",
 "Version 1.0.1 · 3.09 MB · works on Android 7.0 or higher.":"ভার্সন ১.০.১ · ৩.০৯ MB · Android ৭.০ বা তার উপরে চলে।",
 "Signed official APK with an offline copy bundled, hosted on this website — no fake links.":"সাইন করা অফিসিয়াল APK, অফলাইন কপিসহ, এই ওয়েবসাইটেই রাখা — ভুয়া লিংক নয়।",
+"Always up to date: the app loads this live website, so any website change appears in the app automatically — no re-download needed.":"সবসময় আপডেটেড: অ্যাপ এই লাইভ ওয়েবসাইটই লোড করে, তাই ওয়েবসাইটে যেকোনো পরিবর্তন অ্যাপে অটোমেটিক দেখা যাবে — আবার ডাউনলোড করতে হবে না।",
 "App identity preview — download the APK to use the full app on your phone.":"অ্যাপ পরিচিতির প্রিভিউ — APK ডাউনলোড করে ফোনে সম্পূর্ণ অ্যাপ ব্যবহার করুন।",
 "Your download should start automatically. If it does not, tap DOWNLOAD APP again.":"ডাউনলোড নিজে থেকেই শুরু হওয়ার কথা। না হলে আবার অ্যাপ ডাউনলোড বাটনে চাপ দিন।",
 "Tap the DOWNLOAD APP button and the APK downloads directly to your phone.":"অ্যাপ ডাউনলোড বাটনে চাপ দিন, APK সরাসরি আপনার ফোনে ডাউনলোড হবে।",
@@ -2766,7 +2810,9 @@ langBtn.addEventListener("click",function(){setLang(LANG==="bn"?"en":"bn")});
  });
  var installBtn=$("#installBtn"),installEvent=null;
  window.addEventListener("beforeinstallprompt",function(e){
-  e.preventDefault();installEvent=e;installBtn.classList.add("show");
+  e.preventDefault();
+  if(window.__IN_APP__)return; /* no install/download option inside the app */
+  installEvent=e;installBtn.classList.add("show");
  });
  installBtn.addEventListener("click",function(){
   if(!installEvent)return;
@@ -2792,6 +2838,24 @@ langBtn.addEventListener("click",function(){setLang(LANG==="bn"?"en":"bn")});
    version text in the app section. */
 var APP_DOWNLOAD_URL="app/alamin-sikder.apk";
 (function(){
+ if(window.__IN_APP__){
+  /* Inside the app: no download option at all — remove the promo section,
+     corner button, Install App button and Official App links. The app
+     loads this live site, so website changes show in the app automatically.
+     AI Assistant and WhatsApp stay untouched. */
+  ["#official-app","#appCornerBtn","#installBtn"].forEach(function(sel){
+   var el=$(sel);if(el&&el.parentNode)el.parentNode.removeChild(el);
+  });
+  $$('a[href="#official-app"]').forEach(function(a){
+   var li=a.closest?a.closest("li"):null;
+   var node=li||a;if(node.parentNode)node.parentNode.removeChild(node);
+  });
+  if(window.location.hash==="#official-app"){
+   try{history.replaceState(null,"",window.location.pathname+window.location.search)}catch(e){}
+   window.scrollTo(0,0);
+  }
+  return;
+ }
  var btn=$("#appDownloadBtn"),sub=$("#appDownloadSub"),status=$("#appStatus");
  var corner=$("#appCornerBtn"),cornerSub=$("#appCornerSub");
  if(APP_DOWNLOAD_URL){
@@ -2834,8 +2898,8 @@ var APP_DOWNLOAD_URL="app/alamin-sikder.apk";
    en:"Verified certificates: HTML/CSS Fundamentals (100%) and IELTS Academic Readiness (95%, With Distinction) from Science of Apps, plus Financial Modeling & Valuation and AI Essentials from FreeAcademy.ai. The site also has a clearly labeled self-issued learning certificate gallery — those are portfolio demonstrations, not institution-issued. See the Certificates section.",
    bn:"যাচাইকৃত সার্টিফিকেট: Science of Apps থেকে HTML/CSS Fundamentals (১০০%) ও IELTS Academic Readiness (৯৫%, With Distinction), আর FreeAcademy.ai থেকে Financial Modeling & Valuation ও AI Essentials। সাইটে স্পষ্টভাবে লেবেল করা নিজের তৈরি শেখার সার্টিফিকেট গ্যালারিও আছে — সেগুলো পোর্টফোলিও প্রদর্শনী, কোনো প্রতিষ্ঠানের দেওয়া নয়। সার্টিফিকেট সেকশন দেখুন।"},
   {id:"app",k:["app","apk","download","install","android","অ্যাপ","ডাউনলোড","ইনস্টল"],
-   en:"The ALAMIN SIKDER OFFICIAL APP version 1.0.1 is available now — 3.09 MB, for Android 7.0 or higher. Tap the DOWNLOAD APP button on this page (or the gold button in the corner) and the APK downloads directly to your phone. Then open the downloaded file, allow install from your browser if Android asks, tap Install, and launch the app.",
-   bn:"আলামিন সিকদার অফিসিয়াল অ্যাপের ভার্সন ১.০.১ এখন পাওয়া যাচ্ছে — ৩.০৯ MB, Android ৭.০ বা তার উপরের জন্য। এই পেজের অ্যাপ ডাউনলোড বাটনে (অথবা কোণের সোনালি বাটনে) চাপ দিলে APK সরাসরি আপনার ফোনে ডাউনলোড হবে। তারপর ডাউনলোড করা ফাইলটি খুলুন, Android চাইলে ব্রাউজার থেকে ইনস্টলের অনুমতি দিন, Install-এ চাপ দিন এবং অ্যাপ চালু করুন।"},
+   en:window.__IN_APP__?"You are already using the ALAMIN SIKDER OFFICIAL APP. It loads the live website, so whenever the website changes, the app updates automatically — nothing to download or install again.":"The ALAMIN SIKDER OFFICIAL APP version 1.0.1 is available now — 3.09 MB, for Android 7.0 or higher. Tap the DOWNLOAD APP button on this page (or the gold button in the corner) and the APK downloads directly to your phone. Then open the downloaded file, allow install from your browser if Android asks, tap Install, and launch the app.",
+   bn:window.__IN_APP__?"আপনি ইতিমধ্যে আলামিন সিকদার অফিসিয়াল অ্যাপ ব্যবহার করছেন। অ্যাপটি লাইভ ওয়েবসাইট লোড করে, তাই ওয়েবসাইটে পরিবর্তন হলেই অ্যাপ অটোমেটিক আপডেট হয়ে যাবে — আবার ডাউনলোড বা ইনস্টল করতে হবে না।":"আলামিন সিকদার অফিসিয়াল অ্যাপের ভার্সন ১.০.১ এখন পাওয়া যাচ্ছে — ৩.০৯ MB, Android ৭.০ বা তার উপরের জন্য। এই পেজের অ্যাপ ডাউনলোড বাটনে (অথবা কোণের সোনালি বাটনে) চাপ দিলে APK সরাসরি আপনার ফোনে ডাউনলোড হবে। তারপর ডাউনলোড করা ফাইলটি খুলুন, Android চাইলে ব্রাউজার থেকে ইনস্টলের অনুমতি দিন, Install-এ চাপ দিন এবং অ্যাপ চালু করুন।"},
   {id:"contact",k:["contact","whatsapp","email","phone","number","call","message","যোগাযোগ","হোয়াটসঅ্যাপ","ইমেইল","ফোন","নম্বর","কল করুন"],
    en:"Contact Alamin Sikder:\n• WhatsApp: +880 1930-604180 ("+WA+")\n• Support number: +880 9697-704180\n• Email: sikderalamin2007@gmail.com\nReplies within 24 hours, every day, in English or Bengali.",
    bn:"আলামিন সিকদারের সঙ্গে যোগাযোগ:\n• WhatsApp: +880 1930-604180 ("+WA+")\n• সাপোর্ট নম্বর: +880 9697-704180\n• ইমেইল: sikderalamin2007@gmail.com\nপ্রতিদিন ২৪ ঘণ্টার মধ্যে উত্তর, বাংলা বা English-এ।"},
@@ -3234,6 +3298,7 @@ function renderVisitor(){
  show("#uniqueVisitors",VISITOR.unique);show("#totalViews",VISITOR.total);
 }
 (function countVisitors(){
+ function run(){
  var base="https://abacus.jasoncameron.dev/",ns="alaminsikder2007-github-io";
  function get(path){return fetch(base+path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return j.value})}
  var firstVisit=false,storageOk=true;
@@ -3241,6 +3306,10 @@ function renderVisitor(){
  get("hit/"+ns+"/total-page-views").then(function(v){VISITOR.total=v;renderVisitor()}).catch(function(){renderVisitor()});
  get((firstVisit&&storageOk?"hit/":"get/")+ns+"/unique-visitors").then(function(v){VISITOR.unique=v;renderVisitor()}).catch(function(){renderVisitor()});
  renderVisitor();
+ }
+ /* Deferred: counting must never slow the first paint, especially in-app. */
+ if(window.requestIdleCallback)requestIdleCallback(run,{timeout:3000});
+ else window.addEventListener("load",function(){setTimeout(run,400)});
 })();
 
 /* ---------- DETAIL MODAL (projects, services, blog) ---------- */
@@ -3892,16 +3961,19 @@ openCertFromHash();
  var canvas=document.getElementById("bgCircles");
  if(!canvas||!canvas.getContext)return;
  var ctx=canvas.getContext("2d");
+ /* Lite mode inside the app and on touch/small screens: 1x pixels, fewer
+    dots, ~30fps, flat fills instead of per-dot radial gradients. */
+ var lite=!!window.__IN_APP__||window.matchMedia("(pointer:coarse)").matches||window.innerWidth<861;
  var COLORS=["56,189,248","129,140,248","192,132,252","34,211,238","139,92,246"];
  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  var W=0,H=0,dots=[],raf=0,last=0;
  function build(){
-  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  var dpr=lite?1:Math.min(window.devicePixelRatio||1,1.5);
   W=window.innerWidth;H=window.innerHeight;
   canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
   canvas.style.width=W+"px";canvas.style.height=H+"px";
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  var n=Math.max(52,Math.min(120,Math.round(W*H/13000)));
+  var n=lite?Math.max(34,Math.min(56,Math.round(W*H/16000))):Math.max(52,Math.min(120,Math.round(W*H/13000)));
   dots=[];
   for(var i=0;i<n;i++){
    dots.push({
@@ -3933,6 +4005,9 @@ openCertFromHash();
     ctx.lineWidth=1.4;ctx.stroke();
     ctx.beginPath();ctx.arc(x,y,1.3,0,Math.PI*2);
     ctx.fillStyle="rgba("+d.c+","+a.toFixed(3)+")";ctx.fill();
+   }else if(lite){
+    ctx.beginPath();ctx.arc(x,y,d.r*1.7,0,Math.PI*2);
+    ctx.fillStyle="rgba("+d.c+","+(a*0.85).toFixed(3)+")";ctx.fill();
    }else{
     var g=ctx.createRadialGradient(x,y,0,x,y,d.r*2.7);
     g.addColorStop(0,"rgba(255,255,255,"+(a*0.9).toFixed(3)+")");
@@ -3943,9 +4018,12 @@ openCertFromHash();
    }
   }
  }
+ var lastDraw=0;
  function loop(now){
   raf=requestAnimationFrame(loop);
   if(document.hidden)return;
+  if(lite&&now-lastDraw<33)return; /* ~30fps is plenty on phones / in-app */
+  lastDraw=now;
   var dt=Math.min((now-last)/1000,0.05);last=now;
   for(var i=0;i<dots.length;i++){
    var d=dots[i];
@@ -3958,7 +4036,9 @@ openCertFromHash();
  }
  build();
  if(reduced){draw(0);}
- else{last=performance.now();raf=requestAnimationFrame(loop);}
+ else{last=performance.now();
+  /* first frame after paint so the background never delays content */
+  requestAnimationFrame(function(){requestAnimationFrame(loop)});}
  var rzT=0;
  window.addEventListener("resize",function(){
   clearTimeout(rzT);
@@ -4046,17 +4126,21 @@ try{
 }catch(err){/* 3D is decorative; page works without it */}
 }
 (function loadBg3dWhenIdle(){
- var capable=window.matchMedia("(pointer:fine)").matches
+ var conn=navigator.connection||{};
+ var capable=!window.__IN_APP__ /* the app never downloads/runs three.js */
+  &&window.matchMedia("(pointer:fine)").matches
   &&window.innerWidth>=861
+  &&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"")
   &&!window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  &&!(navigator.connection&&navigator.connection.saveData);
+  &&!conn.saveData
+  &&!(conn.effectiveType&&/(^|-)2g$|3g$/.test(conn.effectiveType));
  if(!capable)return;
  function load(){
   var s=document.createElement("script");
   s.src="assets/three.min.js";s.async=true;s.onload=initBg3d;
   document.body.appendChild(s);
  }
- if(window.requestIdleCallback)requestIdleCallback(load,{timeout:2500});
+ if(window.requestIdleCallback)requestIdleCallback(load,{timeout:4000});
  else window.addEventListener("load",function(){setTimeout(load,350)});
 })();
 })();
