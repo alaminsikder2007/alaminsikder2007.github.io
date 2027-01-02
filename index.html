@@ -1124,6 +1124,9 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 .v-white .mc-frame{box-shadow:0 10px 28px rgba(20,38,74,.18),inset 0 5px 0 #e8930c,inset 0 0 0 6px rgba(20,38,74,.05)}
 .mc-frame::before{content:"";position:absolute;left:50%;top:52%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.55;
  background:repeating-radial-gradient(circle,transparent 0 5px,rgba(168,123,18,.10) 5px 6px),repeating-conic-gradient(from 0deg,rgba(168,123,18,.07) 0 4deg,transparent 4deg 9deg)}
+.mc-frame::after{content:"";position:absolute;right:-24%;top:-16%;width:58%;aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:0;
+ border:1.6cqw solid rgba(212,175,55,.34);box-shadow:inset 0 0 0 .55cqw rgba(212,175,55,.20),0 0 0 .4cqw rgba(212,175,55,.16)}
+.v-white .mc-frame::after{border-color:rgba(232,147,12,.22);box-shadow:inset 0 0 0 .55cqw rgba(20,38,74,.08),0 0 0 .4cqw rgba(232,147,12,.14)}
 .mc-frame>*{position:relative;z-index:1}
 .cnr{position:absolute;width:6.5cqw;height:6.5cqw;border:0 solid var(--acc);opacity:.95;z-index:2;pointer-events:none}
 .cnr::after{content:"";position:absolute;width:1.5cqw;height:1.5cqw;background:var(--acc);transform:rotate(45deg)}
@@ -1131,10 +1134,8 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 .cnr.tr{top:1.6cqw;right:1.6cqw;border-top-width:2px;border-right-width:2px}.cnr.tr::after{top:-.75cqw;right:-.75cqw}
 .cnr.bl{bottom:1.6cqw;left:1.6cqw;border-bottom-width:2px;border-left-width:2px}.cnr.bl::after{bottom:-.75cqw;left:-.75cqw}
 .cnr.br{bottom:1.6cqw;right:1.6cqw;border-bottom-width:2px;border-right-width:2px}.cnr.br::after{bottom:-.75cqw;right:-.75cqw}
-.mc-crest{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;flex:none;
- font-family:'Playfair Display',serif;font-weight:700;font-size:3.4cqw;color:#1a1205;
- background:radial-gradient(circle at 32% 28%,#f9ecc0,#e8c476 45%,#b98a1e 80%,#8a6410);
- border:2px solid rgba(122,90,10,.8);box-shadow:0 0 0 3px rgba(212,175,55,.25),0 6px 16px rgba(0,0,0,.3)}
+.mc-ornament{width:21cqw;flex:none;color:var(--acc);line-height:0}
+.mc-ornament svg{width:100%;height:auto;display:block;overflow:visible}
 .mc-script{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:9cqw;line-height:1.02;letter-spacing:.01em}
 .mc-of{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:4cqw;line-height:1.1;color:var(--acc)}
 .mc-label{font-size:2.35cqw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);line-height:1.45;
@@ -1163,7 +1164,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 .mc-seal::before{left:14%;transform:rotate(14deg)}
 .mc-seal::after{right:14%;transform:rotate(-14deg)}
 .mc-seal b{position:relative;z-index:1;width:74%;height:74%;border-radius:50%;display:grid;place-items:center;
- font-family:'Playfair Display',serif;font-weight:700;font-size:4cqw;color:#1a1205;
+ font-family:'Playfair Display',serif;font-weight:700;font-size:5.2cqw;color:#7c5a0a;
  background:radial-gradient(circle at 32% 28%,#f9ecc0,#e8c476 50%,#c39a2e);border:1.5px dashed rgba(26,18,5,.6)}
 .mc-band{position:absolute;left:0;right:0;bottom:2.6%;z-index:2;text-align:center;font-size:2.15cqw;font-weight:800;
  letter-spacing:.22em;text-transform:uppercase;color:#e8c476;text-shadow:0 1px 4px rgba(0,0,0,.5);padding:0 4%}
@@ -1195,7 +1196,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 .big-cert .mc-frame{inset:5% 4.2% 8.5%;outline-offset:6px;padding:2% 6.5%;gap:.7%}
 .big-cert .cnr{width:3.6cqw;height:3.6cqw}
 .big-cert .cnr::after{width:.9cqw;height:.9cqw}
-.big-cert .mc-crest{width:5.2cqw;height:5.2cqw;font-size:2.2cqw}
+.big-cert .mc-ornament{width:14.5cqw}
 .big-cert .mc-script{font-size:6.2cqw}
 .big-cert .mc-of{font-size:2.9cqw}
 .big-cert .mc-label{font-size:1.7cqw}
@@ -1214,7 +1215,7 @@ html[data-theme="light"] .flip-face{background:linear-gradient(155deg,#fff,rgba(
 .bc-sig{font-family:'Great Vibes',cursive;font-size:4.2cqw;line-height:1.15;white-space:nowrap;display:block}
 .bc-sealwrap{display:flex;align-items:flex-end;gap:2.2cqw;flex:none}
 .big-cert .mc-seal{width:9cqw;height:9cqw}
-.big-cert .mc-seal b{font-size:3.1cqw}
+.big-cert .mc-seal b{font-size:4.2cqw}
 .bc-qr{width:9.5cqw;height:9.5cqw;overflow:hidden;background:#fff;border:1px solid var(--acc);border-radius:8px;padding:.8cqw;display:grid;place-items:center;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .bc-qr img,.bc-qr canvas{width:100%!important;height:100%!important;display:block}
 .bc-qr span{font-size:1.35cqw;color:#333;font-weight:700;text-align:center;line-height:1.3;word-break:break-all;overflow:hidden}
@@ -2927,6 +2928,17 @@ function certNameDisplay(){return LANG==="bn"?"আলামিন সিকদ�
 function certScript(){return LANG==="bn"?"সার্টিফিকেট":"Certificate"}
 function certOf(){return LANG==="bn"?"শিক্ষা ও অর্জন":"of Learning & Achievement"}
 function certPresented(){return LANG==="bn"?"এই সার্টিফিকেটটি গর্বের সঙ্গে প্রদান করা হলো":"This certificate is proudly presented to"}
+function certOrnament(){
+ var leaf='<ellipse cx="46" cy="35" rx="6.5" ry="2.6" transform="rotate(-18 46 35)"/><ellipse cx="34" cy="31" rx="6.5" ry="2.6" transform="rotate(-34 34 31)"/><ellipse cx="24" cy="25" rx="6.5" ry="2.6" transform="rotate(-52 24 25)"/><ellipse cx="17" cy="17" rx="6" ry="2.4" transform="rotate(-70 17 17)"/><ellipse cx="14" cy="8" rx="5.4" ry="2.2" transform="rotate(-88 14 8)"/>';
+ return '<span class="mc-ornament" aria-hidden="true"><svg viewBox="0 0 120 44" fill="currentColor">'+
+  '<path d="M54 39C36 37 20 28 13 9" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
+  '<path d="M66 39C84 37 100 28 107 9" fill="none" stroke="currentColor" stroke-width="1.6"/>'+
+  '<g opacity=".92">'+leaf+'</g><g opacity=".92" transform="translate(120 0) scale(-1 1)">'+leaf+'</g>'+
+  '<circle cx="60" cy="19" r="13.5" fill="none" stroke="currentColor" stroke-width="1.7"/>'+
+  '<circle cx="60" cy="19" r="10.6" fill="none" stroke="currentColor" stroke-width=".8" opacity=".65"/>'+
+  '<path d="M60 10.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/>'+
+  '<path d="M60 37.5l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg></span>';
+}
 function certCorners(){return '<i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>'}
 function certBand(i){return '<span class="mc-band">'+certHolder()+' · '+(LANG==="bn"?"পোর্টফোলিও রেকর্ড":"Portfolio Record")+' · '+num(certRecordId(i))+'</span>'}
 function certRecordId(i){return "AS-PORT-2026-"+("00"+(i+1)).slice(-3)}
@@ -2946,7 +2958,7 @@ window.__renderDemoCerts=function(){
   if(match)shown++;
   return '<button type="button" class="demo-card tilt'+(match?"":" hide")+'" data-demo-cert="'+i+'" aria-label="'+demoTitle(i)+' — '+certLabel()+', '+certType()+' — '+certHolder()+'">'+
    '<span class="mini-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+certCorners()+
-   '<span class="mc-crest">AS</span>'+
+   certOrnament()+
    '<span class="mc-script">'+certScript()+'</span>'+
    '<span class="mc-of">'+certOf()+'</span>'+
    '<span class="mc-label">'+certLabel()+'</span>'+
@@ -2956,7 +2968,7 @@ window.__renderDemoCerts=function(){
    '<span class="mc-title'+(demoTitle(i).length>30?" long":"")+'">'+demoTitle(i)+'</span>'+
    '<span class="mc-cat">'+certCatLabel(c[1])+' · '+certType()+'</span>'+
    '<span class="mc-foot"><span class="mc-date"><b>'+(bn?"রেকর্ডের তারিখ":"Record Date")+'</b><span>'+certDateShort(i)+'</span></span>'+
-   '<span class="mc-seal"><b>AS</b></span>'+
+   '<span class="mc-seal" aria-hidden="true"><b>★</b></span>'+
    '<span class="mc-rec"><b>'+(bn?"রেকর্ড আইডি":"Record ID")+'</b><span>'+num(certRecordId(i))+'</span></span></span>'+
    '</span>'+certBand(i)+'</span>'+
    '<span class="demo-meta"><b>'+demoTitle(i)+'</b><small>'+certCatLabel(c[1])+' · '+certDate(i)+' · '+(bn?"দেখতে চাপ দিন":"Tap to view")+'</small></span>'+
@@ -3097,7 +3109,7 @@ function demoCertURL(i){
 function bigCertHTML(i){
  var bn=LANG==="bn",c=DEMO_CERTS[i];
  return '<span class="big-cert '+CERT_VARIANTS[i%4]+'"><span class="mc-frame">'+certCorners()+
-  '<span class="mc-crest">AS</span>'+
+  certOrnament()+
   '<span class="mc-script">'+certScript()+'</span>'+
   '<span class="mc-of">'+certOf()+'</span>'+
   '<span class="mc-label">'+certLabel()+'</span>'+
@@ -3112,7 +3124,7 @@ function bigCertHTML(i){
   '<span class="bc-bottom">'+
    '<span class="bc-col"><b>'+certT("Record Date","রেকর্ডের তারিখ")+'</b><span class="bc-date">'+certDate(i)+'</span>'+
     '<b style="margin-top:.5em">'+certT("Portfolio Record ID","পোর্টফোলিও রেকর্ড আইডি")+'</b>'+num(certRecordId(i))+'</span>'+
-   '<span class="bc-sealwrap"><span class="mc-seal"><b>AS</b></span>'+
+   '<span class="bc-sealwrap"><span class="mc-seal" aria-hidden="true"><b>★</b></span>'+
    '<span class="bc-qr" id="certQr"><span>QR</span></span></span>'+
    '<span class="bc-col right"><span class="bc-sig">'+certNameDisplay()+'</span>'+
     '<b>'+certT("Portfolio Signature","পোর্টফোলিও স্বাক্ষর")+'</b>'+
@@ -3183,11 +3195,23 @@ function downloadDemoPDF(i){
    doc.line(k[0],k[1],k[0]+13*k[2],k[1]);doc.line(k[0],k[1],k[0],k[1]+13*k[3]);
    fill(pal.acc);doc.circle(k[0],k[1],1.1,"F");
   });
-  /* crest */
-  fill([212,175,55]);doc.circle(W/2,27,7.5,"F");
-  draw([122,90,10]);doc.setLineWidth(0.4);doc.circle(W/2,27,6.2);
-  doc.setFont("times","bold");doc.setFontSize(11);text([26,18,5]);
-  doc.text("AS",W/2,30.8,{align:"center"});
+  /* top ornament: ringed star with laurel dots — no logo, like the
+     emblem-and-seal arrangement on the genuine certificates */
+  function star(cx,cy,r,col){
+   var pts=[],k,a,rr;
+   for(k=0;k<10;k++){a=-Math.PI/2+k*Math.PI/5;rr=k%2?r*0.45:r;pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}
+   var deltas=pts.slice(1).map(function(q,j){return [q[0]-pts[j][0],q[1]-pts[j][1]]});
+   fill(col);doc.lines(deltas,pts[0][0],pts[0][1],[1,1],"F",true);
+  }
+  draw(pal.acc);doc.setLineWidth(0.55);doc.circle(W/2,27,7.6);
+  doc.setLineWidth(0.25);doc.circle(W/2,27,6.1);
+  star(W/2,27,4.6,pal.acc);
+  fill(pal.acc);
+  for(var li=0;li<5;li++){
+   var la=Math.PI*(0.72-li*0.17);
+   doc.ellipse(W/2-13.5+Math.cos(la)*8.5,31.5-Math.sin(la)*8.5,2.3,0.95,"F");
+   doc.ellipse(W/2+13.5-Math.cos(la)*8.5,31.5-Math.sin(la)*8.5,2.3,0.95,"F");
+  }
   center("Certificate",46,"times","italic",38,pal.ink);
   center("of Learning & Achievement",54.5,"times","italic",15,pal.acc);
   /* self-issued label pill */
@@ -3236,8 +3260,7 @@ function downloadDemoPDF(i){
   if(doc.setLineDashPattern)doc.setLineDashPattern([1,1],0);
   doc.circle(W/2,164,8.4);
   if(doc.setLineDashPattern)doc.setLineDashPattern([],0);
-  doc.setFont("times","bold");doc.setFontSize(14);text([26,18,5]);
-  doc.text("AS",W/2,168.8,{align:"center"});
+  star(W/2,164,6.2,[124,90,10]);
   /* QR from the preview if it rendered — opens this portfolio record only */
   var qrImg=$("#certQr img"),qrCanvas=$("#certQr canvas"),qrData=null;
   try{
