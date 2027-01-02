@@ -1,8 +1,8 @@
 {
-  "latestVersion": "1.0.4",
-  "latestVersionCode": 5,
+  "latestVersion": "1.0.5",
+  "latestVersionCode": 6,
   "apkUrl": "https://alaminsikder2007.github.io/app/alamin-sikder.apk",
-  "changelogBn": "নতুন আপডেট এসেছে। আপডেট করুন — অ্যাপ এখন প্রফেশনাল ডিজাইন, ডেস্কটপ মোডে চলবে এবং আরো ফাস্ট খুলবে।",
-  "changelogEn": "A new update is available. Please update — the app now has a professional design, runs in desktop mode, and opens faster.",
+  "changelogBn": "নতুন আপডেট এসেছে। আপডেট করুন — স্ক্রল ঠিক করা হয়েছে, উপরে-নিচে সহজে যাবে, ডেস্কটপ মোড ও ইনস্টল আরো ভালো করা হয়েছে।",
+  "changelogEn": "A new update is available. Please update — scrolling fixed up and down, true desktop mode, and install improved.",
   "forceUpdate": false
 }
